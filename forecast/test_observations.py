@@ -2,6 +2,8 @@
 import csv
 import io
 import unittest
+from datetime import datetime,timedelta,timezone
+from history_features import history_fields, OPTIONAL
 
 from observations import forecast
 from predict import HERE, load_model, predict
@@ -30,6 +32,15 @@ class ObservationForecastTest(unittest.TestCase):
         header,*rows=self.sample.splitlines()
         shuffled="\n".join([header,*reversed(rows)])
         self.assertEqual(forecast(io.StringIO(shuffled)),forecast(io.StringIO(self.sample)))
+
+    def test_future_and_expired_agency_records_do_not_enter_features(self):
+        t=datetime(2020,5,16,9,tzinfo=timezone.utc)
+        empty={**dict.fromkeys(OPTIONAL),"current_wind":30,"lat":11,"lon":86,"land_km":567}
+        history={t:empty,t-timedelta(hours=7):{**empty,"us_wind":45}}
+        observed=history_fields(history,t)
+        self.assertIsNone(observed["us_wind"])
+        history[t+timedelta(hours=3)]={**empty,"us_wind":110,"current_wind":90}
+        self.assertEqual(observed,history_fields(history,t))
 
 
 if __name__=="__main__":

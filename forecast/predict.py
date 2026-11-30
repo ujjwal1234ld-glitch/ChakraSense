@@ -1,12 +1,14 @@
 """Score new, preprocessed research windows using Python's standard library."""
 import argparse
 import csv
+import gzip
 import json
 import math
 import os
 import tempfile
 from pathlib import Path
 from coastal import blend
+from precision_model import apply as precision_forecast
 
 HERE=Path(__file__).resolve().parent
 
@@ -67,15 +69,21 @@ def predict(model,row):
     wind=sum(min(200,max(0,current+component(c,x))) for c in model["wind"])/len(model["wind"])
     score=sum(1/(1+math.exp(-max(-700,min(700,component(c,x))))) for c in model["risk"])/len(model["risk"])
     if "coastal" in model:
-        return blend(row,wind,score,model["coastal"])
+        coastal=blend(row,wind,score,model["coastal"])
+        if "precision" in model:
+            return precision_forecast(row,model["precision"],coastal)
+        return coastal
     return wind,score,score>=model["threshold"]
 
 
-def load_model(mode, *, candidate=False):
+def load_model(mode, *, candidate=False, archived=False):
     directory = HERE / "release"
     model = json.loads((directory / (mode + ".json")).read_text())
     if mode == "track" or candidate:
         model["coastal"] = json.loads((directory / ("coastal_" + mode + ".json")).read_text())
+    if mode=="track" and not archived:
+        with gzip.open(directory/"precision_track.json.gz","rt",encoding="utf-8") as f:
+            model["precision"]=json.load(f)
     return model
 
 

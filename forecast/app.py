@@ -50,7 +50,7 @@ class ForecastPage(BaseHTTPRequestHandler):
                     f'<p class="number">{r["forecast_wind_kt"]:.1f} kt</p>'
                     f'<p>Valid {r["valid_utc"][:16].replace("T"," ")} UTC</p>'
                     f'<p>Rapid intensification &middot; {flag} &middot; score {r["ri_score"]:.3f} '
-                    f'(threshold {r["ri_threshold"]:.2f})</p></section>')
+                    f'(threshold {r["ri_threshold"]:.4f})</p></section>')
         except (ValueError,csv.Error) as exc:
             self.page(sample,f'<p role="alert">{html.escape(str(exc))}</p>',400)
             return

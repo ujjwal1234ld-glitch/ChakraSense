@@ -12,7 +12,7 @@
 
 On Windows with Python installed, extract the project ZIP and double-click **Start_ChakraSense.bat**. On any platform run `python forecast/app.py`. The offline form accepts observations for a North Indian Ocean cyclone. A separate browser replay lets you check predictions against historical outcomes.
 
-On 876 test windows from 57 storms, the active track model averaged **8.59 kt** absolute error (previously 9.05 kt), with **68.8% within 10 kt**. It flagged **26 of 50** rapid-intensification windows and produced **73 false alarms**. These are historical research results. [Run instructions and full comparison](forecast/README.md)
+On 876 historical test windows from 57 storms, the updated track model with agency observations averaged **7.65 kt** absolute wind error, and **73.4%** of forecasts landed within 10 kt. Its stricter rapid-intensification alert caught **10 of 50** event windows and raised **18 false alarms**. The prior version caught 26 and raised 73 false alarms. With basic storm history alone, the updated model averaged 8.59 kt and flagged 11 real events with 15 false alarms. The offline app includes a working example. [Run instructions and full comparison](forecast/README.md)
 
 ## Original V3 research notes
 

@@ -80,3 +80,14 @@ if __name__ == "__main__":
                     if not math.isclose(value,actual,rel_tol=1e-9,abs_tol=1e-9):
                         raise ValueError(f"{mode}/{split}/{method}/{name}: {actual} != {value}")
         print(f"{mode}: coastal evaluation matches the frozen comparison")
+    from evaluate_precision import evaluate as evaluate_precision
+    latest,_=evaluate_precision()
+    reference=json.loads((HERE/"release/precision_results.json").read_text())
+    assert latest["input_profiles"]==reference["input_profiles"]
+    for split,methods in reference["metrics"].items():
+        for method,values in methods.items():
+            for name,expected in values.items():
+                actual=latest["metrics"][split][method][name]
+                if not math.isclose(actual,expected,abs_tol=1e-8,rel_tol=1e-9):
+                    raise ValueError(f"Updated {split}/{method}/{name}: {actual} != {expected}")
+    print("Updated track forecasts match all saved development and test metrics.")

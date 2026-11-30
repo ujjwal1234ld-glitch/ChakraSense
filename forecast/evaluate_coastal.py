@@ -43,7 +43,7 @@ def evaluate():
     report={}
     replay={}
     for mode,prefix in [("track","track_"),("satellite","")]:
-        model=load_model(mode,candidate=True)
+        model=load_model(mode,candidate=True,archived=True)
         baseline={k:v for k,v in model.items() if k!="coastal"}
         splits=defaultdict(lambda:defaultdict(list))
         replay[mode]=[]

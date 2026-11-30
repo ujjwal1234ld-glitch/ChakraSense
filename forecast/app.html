@@ -15,8 +15,10 @@ a{color:#086b69}label{display:block;font-weight:bold}.number{font:2.7em/1 Georgi
 {{output}}
 <form action="/forecast" method="post"><label for="obs">Storm observations (CSV)</label>
 <p>Start with the filled example, or paste your own history from the storm’s first observation. Use UTC timestamps, wind in knots, coordinates in degrees, distance to land in kilometres, and optional pressure in hPa.</p>
+<details><summary>Optional agency measurements</summary><p>Leave unavailable cells blank. Use only observations known by the time shown. The model accepts US wind in knots (us_wind), central pressure in hPa (us_pressure), radius of maximum winds in nautical miles (us_rmw), mean four-quadrant 34-knot wind radius in nautical miles (us_r34), IMD pressure deficit in hPa (imd_dp), and IMD current intensity number (imd_ci).</p></details>
 <textarea spellcheck="false" id="obs" name="observations" required>{{sample}}</textarea>
 <button type="submit">Calculate forecast</button></form>
 <p><a href="/replay">Explore historical test storms</a></p>
+<p>In the 876-window historical track test with agency measurements, 73.4% of winds were within 10 kt. The alert caught 10 of 50 rapid-intensification windows, missed 40, and raised 18 false alarms.</p>
 <small>Historical research model. No automatic weather feed. For cyclone warnings, follow official meteorological advisories.</small>
 </main></body></html>

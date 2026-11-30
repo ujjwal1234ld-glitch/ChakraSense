@@ -1,0 +1,160 @@
+{
+  "metrics": {
+    "development": {
+      "prior": {
+        "windows": 818,
+        "storms": 40,
+        "wind_mae": 8.971335826029147,
+        "wind_rmse": 12.136298820484376,
+        "within_5kt": 0.41442542787286063,
+        "within_10kt": 0.6723716381418093,
+        "tp": 31,
+        "fp": 73,
+        "fn": 22,
+        "tn": 692,
+        "precision": 0.2980769230769231,
+        "recall": 0.5849056603773585,
+        "f1": 0.39490445859872614,
+        "average_precision": 0.30221575115302607,
+        "ri_storms": 10,
+        "ri_storms_detected": 6
+      },
+      "new": {
+        "windows": 818,
+        "storms": 40,
+        "wind_mae": 8.251721458243933,
+        "wind_rmse": 11.223553257438137,
+        "within_5kt": 0.43031784841075793,
+        "within_10kt": 0.7029339853300733,
+        "tp": 10,
+        "fp": 11,
+        "fn": 43,
+        "tn": 754,
+        "precision": 0.47619047619047616,
+        "recall": 0.18867924528301888,
+        "f1": 0.2702702702702703,
+        "average_precision": 0.3313079000119098,
+        "ri_storms": 10,
+        "ri_storms_detected": 4
+      },
+      "basic_history": {
+        "windows": 818,
+        "storms": 40,
+        "wind_mae": 8.971335826029147,
+        "wind_rmse": 12.136298820484376,
+        "within_5kt": 0.41442542787286063,
+        "within_10kt": 0.6723716381418093,
+        "tp": 10,
+        "fp": 11,
+        "fn": 43,
+        "tn": 754,
+        "precision": 0.47619047619047616,
+        "recall": 0.18867924528301888,
+        "f1": 0.2702702702702703,
+        "average_precision": 0.31619037520418863,
+        "ri_storms": 10,
+        "ri_storms_detected": 4
+      },
+      "legacy_columns": {
+        "windows": 818,
+        "storms": 40,
+        "wind_mae": 8.971335826029147,
+        "wind_rmse": 12.136298820484376,
+        "within_5kt": 0.41442542787286063,
+        "within_10kt": 0.6723716381418093,
+        "tp": 7,
+        "fp": 11,
+        "fn": 46,
+        "tn": 754,
+        "precision": 0.3888888888888889,
+        "recall": 0.1320754716981132,
+        "f1": 0.19718309859154928,
+        "average_precision": 0.30221575115302607,
+        "ri_storms": 10,
+        "ri_storms_detected": 4
+      }
+    },
+    "test": {
+      "prior": {
+        "windows": 876,
+        "storms": 57,
+        "wind_mae": 8.58859246169157,
+        "wind_rmse": 11.904243015264663,
+        "within_5kt": 0.4132420091324201,
+        "within_10kt": 0.6883561643835616,
+        "tp": 26,
+        "fp": 73,
+        "fn": 24,
+        "tn": 753,
+        "precision": 0.26262626262626265,
+        "recall": 0.52,
+        "f1": 0.348993288590604,
+        "average_precision": 0.2661638737769684,
+        "ri_storms": 8,
+        "ri_storms_detected": 4
+      },
+      "new": {
+        "windows": 876,
+        "storms": 57,
+        "wind_mae": 7.652547870718094,
+        "wind_rmse": 10.968169343423183,
+        "within_5kt": 0.5091324200913242,
+        "within_10kt": 0.7340182648401826,
+        "tp": 10,
+        "fp": 18,
+        "fn": 40,
+        "tn": 808,
+        "precision": 0.35714285714285715,
+        "recall": 0.2,
+        "f1": 0.2564102564102564,
+        "average_precision": 0.34279130962150495,
+        "ri_storms": 8,
+        "ri_storms_detected": 3
+      },
+      "basic_history": {
+        "windows": 876,
+        "storms": 57,
+        "wind_mae": 8.58859246169157,
+        "wind_rmse": 11.904243015264663,
+        "within_5kt": 0.4132420091324201,
+        "within_10kt": 0.6883561643835616,
+        "tp": 11,
+        "fp": 15,
+        "fn": 39,
+        "tn": 811,
+        "precision": 0.4230769230769231,
+        "recall": 0.22,
+        "f1": 0.2894736842105263,
+        "average_precision": 0.34053550376451713,
+        "ri_storms": 8,
+        "ri_storms_detected": 3
+      },
+      "legacy_columns": {
+        "windows": 876,
+        "storms": 57,
+        "wind_mae": 8.58859246169157,
+        "wind_rmse": 11.904243015264663,
+        "within_5kt": 0.4132420091324201,
+        "within_10kt": 0.6883561643835616,
+        "tp": 6,
+        "fp": 16,
+        "fn": 44,
+        "tn": 810,
+        "precision": 0.2727272727272727,
+        "recall": 0.12,
+        "f1": 0.16666666666666666,
+        "average_precision": 0.2661638737769684,
+        "ri_storms": 8,
+        "ri_storms_detected": 3
+      }
+    }
+  },
+  "input_profiles": {
+    "development": {
+      "agency": 818
+    },
+    "test": {
+      "agency": 876
+    }
+  }
+}

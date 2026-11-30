@@ -6,10 +6,12 @@ import math
 from datetime import datetime, timedelta, timezone
 
 from predict import HERE, load_model, predict
+from history_features import OPTIONAL, history_fields
+from precision_model import threshold
 
 FIELDS = ("time","current_wind","lat","lon","land_km","current_pressure")
 LIMITS = {"current_wind":(0,200),"lat":(-2,38),"lon":(38,108),
-          "land_km":(0,20000),"current_pressure":(850,1050)}
+          "land_km":(0,20000),"current_pressure":(850,1050),**OPTIONAL}
 
 
 def timestamp(raw):
@@ -35,7 +37,7 @@ def latest(stream):
             values={}
             for name,(lo,hi) in LIMITS.items():
                 raw=row.get(name)
-                if name=="current_pressure" and not (raw or "").strip():
+                if (name=="current_pressure" or name in OPTIONAL) and not (raw or "").strip():
                     values[name]=None
                     continue
                 value=float(raw or "")
@@ -67,6 +69,7 @@ def latest(stream):
     row["approach_wind"]=None if d is None else wind*math.exp(-max(0,row["land_km"]+2*d)/120)
     row["ocean_trend"]=None if row["change_12"] is None else row["change_12"]*(1-coast)
     row["strong_wind"]=max(0,wind-55)
+    row.update(history_fields(history,t))
     # Match the nine-significant-digit track CSV used during fitting.
     return t,{k:None if v is None else float(f"{v:.9g}") for k,v in row.items()}
 
@@ -77,7 +80,7 @@ def forecast(stream):
     w,p,flag=predict(model,row)
     return dict(issue_utc=t.isoformat(),valid_utc=(t+timedelta(hours=24)).isoformat(),
                 current_wind_kt=row["current_wind"],forecast_wind_kt=round(w,2),
-                ri_score=round(p,6),ri_threshold=model["coastal"]["threshold"],ri_flag=flag)
+                ri_score=round(p,6),ri_threshold=threshold(row,model["precision"]),ri_flag=flag)
 
 
 if __name__=="__main__":
