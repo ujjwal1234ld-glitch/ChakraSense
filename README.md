@@ -8,6 +8,14 @@
 ![Python](https://img.shields.io/badge/Language-Python-blue)
 ![Framework](https://img.shields.io/badge/Framework-PyTorch-red)
 
+## Run the 24-hour forecast
+
+On Windows with Python installed, extract the project ZIP and double-click **Start_ChakraSense.bat**. On any platform run `python forecast/app.py`. The offline form accepts observations for a North Indian Ocean cyclone. A separate browser replay lets you check predictions against historical outcomes.
+
+On 876 test windows from 57 storms, the active track model averaged **8.59 kt** absolute error (previously 9.05 kt), with **68.8% within 10 kt**. It flagged **26 of 50** rapid-intensification windows and produced **73 false alarms**. These are historical research results. [Run instructions and full comparison](forecast/README.md)
+
+## Original V3 research notes
+
 ## Overview
 
 ChakraSense is an experimental artificial intelligence

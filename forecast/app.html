@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ChakraSense | Forecast</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f5f7f6;color:#153b43;font:16px/1.55 Inter,"Segoe UI",sans-serif}
+header{background:#123b45;color:white;padding:18px max(24px,calc((100vw - 820px)/2));font-weight:650}
+main{max-width:870px;margin:auto;padding:25px}h1{font:500 clamp(2.2rem,5vw,3.5rem)/1.1 Georgia,serif;margin:.4em 0}
+h2{font-size:1.1rem}section,form{background:white;border:1px solid #c4d6d6;padding:20px 24px;margin:20px 0}
+textarea{width:100%;min-height:150px;padding:10px;font:14px/1.6 Consolas,monospace;border:1px solid #829a9e}
+button{padding:11px 18px;border:0;border-radius:3px;background:#076963;color:white;font:inherit;cursor:pointer}
+a{color:#086b69}label{display:block;font-weight:bold}.number{font:2.7em/1 Georgia,serif;margin:.3em 0}
+[role=alert]{color:#923600}small{color:#476268}
+</style></head><body><header>ChakraSense</header><main><h1>Forecast cyclone wind</h1>
+<p>Enter observations for one North Indian Ocean storm to estimate its wind strength 24 hours after the latest observation.</p>
+{{output}}
+<form action="/forecast" method="post"><label for="obs">Storm observations (CSV)</label>
+<p>Start with the filled example, or paste your own history from the storm’s first observation. Use UTC timestamps, wind in knots, coordinates in degrees, distance to land in kilometres, and optional pressure in hPa.</p>
+<textarea spellcheck="false" id="obs" name="observations" required>{{sample}}</textarea>
+<button type="submit">Calculate forecast</button></form>
+<p><a href="/replay">Explore historical test storms</a></p>
+<small>Historical research model. No automatic weather feed. For cyclone warnings, follow official meteorological advisories.</small>
+</main></body></html>
