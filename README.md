@@ -14,6 +14,8 @@ On Windows with Python installed, extract the project ZIP and double-click **Sta
 
 On 876 historical test windows from 57 storms, the updated track model with agency observations averaged **7.65 kt** absolute wind error, and **73.4%** of forecasts landed within 10 kt. Its stricter rapid-intensification alert caught **10 of 50** event windows and raised **18 false alarms**. The prior version caught 26 and raised 73 false alarms. With basic storm history alone, the updated model averaged 8.59 kt and flagged 11 real events with 15 false alarms. The offline app includes a working example. [Run instructions and full comparison](forecast/README.md)
 
+The expanded validation compares the RI rules on the same 876 historical windows and replays 36 windows from 2026 IMD bulletins. The balanced candidate recovered 26 historical RI detections with 24 false alarms, then missed all three definite RI windows on the two bulletin storms. The strict research model remains active. [Case results and prospective forecast logging](forecast/JOINT_VALIDATION.md)
+
 ## Original V3 research notes
 
 ## Overview

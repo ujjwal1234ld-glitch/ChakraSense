@@ -91,3 +91,27 @@ if __name__ == "__main__":
                 if not math.isclose(actual,expected,abs_tol=1e-8,rel_tol=1e-9):
                     raise ValueError(f"Updated {split}/{method}/{name}: {actual} != {expected}")
     print("Updated track forecasts match all saved development and test metrics.")
+    from joint_ri import evaluate as evaluate_joint
+    from evaluate_bulletins import evaluate as evaluate_bulletins
+    joint_reference=json.loads((HERE/"release/joint_comparison.json").read_text())
+    for split,methods in joint_reference.items():
+        measured=evaluate_joint(split)
+        for method,values in methods.items():
+            for metric,expected in values.items():
+                if not math.isclose(measured[method][metric],expected,abs_tol=1e-8,rel_tol=1e-9):
+                    raise ValueError(f"Joint model mismatch: {split}/{method}/{metric}")
+    saved=json.loads((HERE/"release/bulletin_evaluation.json").read_text())
+    summary,windows=evaluate_bulletins()
+    # Round-off can differ across machines, but every timestamp, label and flag
+    # must match. Comparing all records also detects missing bulletin pairs.
+    def matches(a,b):
+        if isinstance(a,dict):
+            return a.keys()==b.keys() and all(matches(v,b[k]) for k,v in a.items())
+        if isinstance(a,list):
+            return len(a)==len(b) and all(matches(x,y) for x,y in zip(a,b))
+        if isinstance(a,float):
+            return math.isclose(a,b,rel_tol=1e-9,abs_tol=1e-8)
+        return a==b
+    if not matches(saved,{"summary":summary,"windows":windows}):
+        raise ValueError("Bulletin forecasts or uncertainty labels differ from the release")
+    print(f"Joint model benchmarks and all {len(windows)} bulletin pairs verified.")

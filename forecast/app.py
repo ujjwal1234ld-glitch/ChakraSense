@@ -3,6 +3,7 @@ import argparse
 import csv
 import html
 import io
+from datetime import datetime,timezone
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from urllib.parse import parse_qs
 import webbrowser
@@ -46,8 +47,17 @@ class ForecastPage(BaseHTTPRequestHandler):
             sample=parse_qs(self.rfile.read(size).decode("utf-8")).get("observations",[""])[0]
             r=forecast(io.StringIO(sample.strip().lstrip("\ufeff")))
             flag="Flagged" if r["ri_flag"] else "Below threshold"
-            result=(f'<section aria-live="polite"><h2>24-hour forecast</h2>'
+            now=datetime.now(timezone.utc)
+            observed=datetime.fromisoformat(r["issue_utc"])
+            valid=datetime.fromisoformat(r["valid_utc"])
+            title="24-hour research forecast"
+            if valid<=now:
+                title="Historical forecast"
+            elif observed>now:
+                title="Future-dated scenario"
+            result=(f'<section aria-live="polite"><h2>{title}</h2>'
                     f'<p class="number">{r["forecast_wind_kt"]:.1f} kt</p>'
+                    f'<p>Latest observation {observed:%Y-%m-%d %H:%M} UTC</p>'
                     f'<p>Valid {r["valid_utc"][:16].replace("T"," ")} UTC</p>'
                     f'<p>Rapid intensification &middot; {flag} &middot; score {r["ri_score"]:.3f} '
                     f'(threshold {r["ri_threshold"]:.4f})</p></section>')

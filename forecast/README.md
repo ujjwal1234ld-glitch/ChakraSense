@@ -1,5 +1,7 @@
 # Run ChakraSense
 
+[2026 bulletin replay, RI comparisons and prospective logging](JOINT_VALIDATION.md)
+
 ## Make a forecast
 
 Install Python 3.10 or later, download and extract the project, then double-click **Start_ChakraSense.bat** on Windows. On any system, open a terminal in the extracted project folder and run:
