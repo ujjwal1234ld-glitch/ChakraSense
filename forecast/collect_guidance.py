@@ -13,7 +13,8 @@ from urllib.request import Request, urlopen
 
 HERE = Path(__file__).resolve().parent
 BASE = "https://hurricanes.ral.ucar.edu/repository/data/adecks_open"
-AIDS = ("JTWC","NVGM","HWRF","HFSA","HFSB","AVNO","COTC","CTCX","HMON")
+AIDS = ("JTWC","NVGM","HWRF","HFSA","HFSB","AVNO","COTC","CTCX","HMON",
+        "HWFI","HFAI","HFBI","DSHP","SHIP","DSHA","COAM","GFSO")
 FIELDS = ("storm_id","time","aid","cycle","wind_at_origin_kt","wind_at_target_kt")
 
 
@@ -22,7 +23,8 @@ def download(code):
     fname = "a"+code.lower()+".dat"
     urls = [f"{BASE}/{year}/{fname}"]
     if int(year) >= 2024:
-        urls.append(f"{BASE}/{fname}")
+        urls.insert(0,f"{BASE}/{fname}")
+    urls.append(f"https://hurricanes.ral.ucar.edu/realtime/plots/northindian/{year}/{code.lower()}/{fname}")
     errors = []
     for url in urls:
         try:
@@ -31,7 +33,11 @@ def download(code):
                 data = response.read(45_000_001)
                 if len(data)>45_000_000:
                     raise ValueError("Oversized guidance file")
-                return url,data.decode("ascii",errors="replace"),""
+                body = data.decode("ascii",errors="replace")
+                if not any(decks(body,code).values()):
+                    errors.append("No eligible forecast aids at "+url)
+                    continue
+                return url,body,""
         except (HTTPError,URLError,TimeoutError) as error:
             errors.append(str(error))
     return "", "", " / ".join(errors)
