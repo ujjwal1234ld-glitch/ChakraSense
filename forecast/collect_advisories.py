@@ -9,7 +9,7 @@ from collections import defaultdict
 from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
-from urllib.error import URLError
+from http.client import HTTPException
 from urllib.request import Request, urlopen
 
 from collect_guidance import HERE, interpolate
@@ -17,7 +17,6 @@ from collect_guidance import HERE, interpolate
 API = "https://www.gdacs.org/gdacsapi/api/events/geteventlist/SEARCH"
 HEADER = re.compile(r"\bWTIO\d{2}\s+PGTW\s+(\d{6})\b",re.I)
 FORECAST = re.compile(r"(\d+)\s+HRS?,\s*VALID AT:\s*(\d{6})Z.{0,110}?MAX SUSTAINED WINDS\s*[-:]\s*(\d+)\s*KT",re.S)
-KNOWN = {"Arnab":1001345,"Murasu":1001346}
 
 
 def fetch(url):
@@ -34,7 +33,7 @@ def directory(year):
                 props = event["properties"]
                 name = " ".join(str(props.get(key) or "") for key in ("name","eventname","description")).upper()
                 entries[props["eventid"]] = name
-        except (URLError,TimeoutError,ValueError,KeyError):
+        except (OSError,HTTPException,ValueError,KeyError):
             continue
     return entries
 
@@ -95,7 +94,7 @@ def match(messages,t):
 def collect(outdir):
     with (HERE/"data/gdacs_storms.csv").open() as f:
         storms = list(csv.DictReader(f))
-    years = sorted({int(r["first"][:4]) for r in storms if r["storm_id"] not in KNOWN})
+    years = sorted({int(r["first"][:4]) for r in storms if not r.get("event_id")})
     with ThreadPoolExecutor(max_workers=3) as pool:
         directories = dict(zip(years,pool.map(directory,years)))
     windows = defaultdict(list)
@@ -108,21 +107,30 @@ def collect(outdir):
         year = int(r["first"][:4])
         event_ids = [eid for eid,desc in directories.get(year,{}).items()
                      if re.search(r"\b"+re.escape(name)+r"\b",desc)]
-        eid = KNOWN.get(sid) or (event_ids[0] if len(event_ids)==1 else None)
-        url = f"https://data.gdacs.org/gts.aspx?eventid={eid}&eventtype=TC" if eid else ""
+        eid = r.get("event_id") or (event_ids[0] if len(event_ids)==1 else None)
+        url = ""
         messages = []
-        if url:
+        errors = []
+        for host in (["data.gdacs.org","www.gdacs.org"] if eid else []):
+            url = f"https://{host}/gts.aspx?eventid={eid}&eventtype=TC"
             try:
-                messages = warnings(fetch(url),name,datetime.fromisoformat(r["first"]).replace(tzinfo=timezone.utc))
-            except (URLError,TimeoutError):
-                pass
+                body = fetch(url)
+                anchor = datetime.fromisoformat(r["first"]).replace(tzinfo=timezone.utc)
+                for alias in name.split(":"):
+                    messages.extend(warnings(body,alias,anchor))
+                if messages:
+                    break
+                errors.append("No usable warning at "+host)
+            except (OSError,HTTPException) as error:
+                errors.append(str(error))
         rows = []
         for time in windows[sid]:
             match_ = match(messages,datetime.fromisoformat(time.replace("Z","+00:00")))
             if match_:
                 cycle,pub,start,end = match_
                 rows.append([sid,time,"JTWC",cycle.isoformat(),start,end,pub.isoformat(),url])
-        return rows,dict(storm_id=sid,source=url,parsed_messages=len(messages),matched_windows=len(rows))
+        return rows,dict(storm_id=sid,source=url,parsed_messages=len(messages),matched_windows=len(rows),
+                         notes=errors)
     with ThreadPoolExecutor(max_workers=3) as pool:
         outcomes = list(pool.map(process,storms))
     s = io.StringIO()
