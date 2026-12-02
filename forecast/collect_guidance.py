@@ -13,7 +13,7 @@ from urllib.request import Request, urlopen
 
 HERE = Path(__file__).resolve().parent
 BASE = "https://hurricanes.ral.ucar.edu/repository/data/adecks_open"
-AIDS = ("NVGM","HWRF","HFSA","HFSB","AVNO")
+AIDS = ("JTWC","NVGM","HWRF","HFSA","HFSB","AVNO","COTC","CTCX","HMON")
 FIELDS = ("storm_id","time","aid","cycle","wind_at_origin_kt","wind_at_target_kt")
 
 
@@ -72,7 +72,7 @@ def match(cycles, issue):
         for cycle in sorted(times,reverse=True):
             age = (issue-cycle).total_seconds()/3600
             # Only use older runs. Initialization is known, exact receipt is not.
-            if age<12:
+            if age < (6 if aid == "JTWC" else 12):
                 continue
             if age>30:
                 break
@@ -86,11 +86,16 @@ def collect(outdir):
     outdir.mkdir(parents=True,exist_ok=True)
     with (HERE/"data/atcf_storm_ids.csv").open() as f:
         ids = {r["storm_id"]:r["atcf_id"] for r in csv.DictReader(f)}
+    # NOAA STAR storm identifiers for the two separate IMD bulletin replays.
+    ids.update(Arnab="IO022026", Murasu="IO042026")
     windows = defaultdict(list)
     with (HERE/"data/track_samples.csv").open() as f:
         for row in csv.DictReader(f):
             if row["storm_id"] in ids:
                 windows[row["storm_id"]].append(row["time"])
+    with (HERE/"data/imd_bulletins_2026.csv").open() as stream:
+        for row in csv.DictReader(stream):
+            windows[row["storm"]].append(row["observed_utc"])
     def process(sid):
         source,body,error = download(ids[sid])
         parsed = decks(body,ids[sid])
