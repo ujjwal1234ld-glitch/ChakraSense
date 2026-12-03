@@ -1,0 +1,29 @@
+name: Collect historical cyclone guidance
+on:
+  push:
+    branches: [coastal-wind-forecast]
+    paths:
+      - forecast/collect_guidance.py
+      - forecast/collect_advisories.py
+      - forecast/data/gdacs_storms.csv
+      - forecast/data/atcf_storm_ids.csv
+      - .github/workflows/collect-guidance.yml
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  collect:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Match prior model cycles to forecast windows
+        run: python forecast/collect_guidance.py "$RUNNER_TEMP/guidance"
+      - name: Match issued advisory messages to forecast windows
+        run: python forecast/collect_advisories.py "$RUNNER_TEMP/guidance"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: historical-intensity-guidance
+          path: ${{ runner.temp }}/guidance/

@@ -1,0 +1,71 @@
+name: Fit and verify cyclone intensity candidates
+on:
+  workflow_dispatch:
+  push:
+    branches: [coastal-wind-forecast]
+    paths:
+      - forecast/train_guided.py
+      - .github/workflows/fit-intensity-model.yml
+permissions:
+  contents: read
+  actions: read
+jobs:
+  fit:
+    if: github.ref == 'refs/heads/coastal-wind-forecast'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      OPENBLAS_NUM_THREADS: 1
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install 'numpy==2.3.5'
+      - uses: actions/download-artifact@v4
+        with:
+          name: historical-intensity-guidance
+          run-id: 46930962487
+          repository: ${{ github.repository }}
+          github-token: ${{ github.token }}
+          path: ${{ runner.temp }}/historical-guidance
+      - name: Fit using training and development storms
+        run: |
+          cp "$RUNNER_TEMP/historical-guidance/advisories.csv.gz" forecast/data/
+          cp "$RUNNER_TEMP/historical-guidance/guidance.csv.gz" forecast/data/
+          python forecast/train_guided.py
+      - name: Verify forecasts and frozen case counts
+        run: |
+          python -m unittest discover -s forecast -p 'test_*.py'
+          python forecast/evaluate_guided.py --save
+          python forecast/evaluate_guided.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: fitted-forecast-and-verification
+          path: |
+            forecast/release/guided_policy.json
+            forecast/release/guided_results.json
+            forecast/release/guided_windows.csv.gz
+  publish:
+    needs: fit
+    if: github.ref == 'refs/heads/coastal-wind-forecast'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      actions: read
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+      - uses: actions/download-artifact@v4
+        with:
+          name: fitted-forecast-and-verification
+          path: forecast/release
+      - name: Publish fitted model and verified forecasts on the research branch
+        run: |
+          git add -- forecast/release/guided_policy.json forecast/release/guided_results.json forecast/release/guided_windows.csv.gz
+          if git diff --cached --quiet; then exit 0; fi
+          git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -m 'Publish frozen guidance model and verified forecast scores'
+          git push origin HEAD:refs/heads/coastal-wind-forecast
