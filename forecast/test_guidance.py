@@ -5,7 +5,8 @@ from datetime import datetime, timedelta, timezone
 
 from collect_advisories import warnings,match
 from collect_guidance import decks,interpolate
-from guided_forecast import output,read_guidance
+from guided_forecast import compare_stream,output,read_guidance
+from predict import HERE
 
 
 class GuidanceTests(unittest.TestCase):
@@ -43,3 +44,16 @@ class GuidanceTests(unittest.TestCase):
         base=(50.,.10,False,.25,True)
         self.assertEqual(output(base,None,{"fallback":"strict"}),base[:3])
         self.assertEqual(output(base,None,{"fallback":"balanced"}),(50.,.25,True))
+
+    def test_published_example_and_guidance_headers(self):
+        folder=HERE/"data"
+        with (folder/"prior_forecast_example.csv").open() as f:
+            aids=read_guidance(f)
+        with (folder/"guided_track_example.csv").open() as f:
+            result=compare_stream(f,aids,("budget","allocated"))
+        self.assertEqual(result["budget"]["aids"],["NVGM"])
+        self.assertIsNone(result["allocated"]["fallback_used"])
+        self.assertEqual(result["budget"]["forecast_wind_kt"],result["allocated"]["forecast_wind_kt"])
+        for csv_text in ("badheader\nraw\n",self.header+"S,2026-11-01T06:00Z,JTWC"):
+            with self.assertRaises(ValueError):
+                read_guidance(io.StringIO(csv_text))

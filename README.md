@@ -10,6 +10,8 @@
 
 ## Run the 24-hour forecast
 
+The offline app includes an experimental comparison using earlier agency forecasts. On 876 historical windows it averaged **6.41 kt** wind error. Its two browser alerts caught **22 of 50** RI windows with **15** false alarms and **29 of 50** with **27** false alarms. A replay of two 2026 cyclones gave **9.86 kt** wind error and the alerts caught **0 of 3** and **1 of 3** definite RI windows. [Model results, additional data and example](forecast/GUIDANCE_VALIDATION.md)
+
 On Windows with Python installed, extract the project ZIP and double-click **Start_ChakraSense.bat**. On any platform run `python forecast/app.py`. The offline form accepts observations for a North Indian Ocean cyclone. A separate browser replay lets you check predictions against historical outcomes.
 
 On 876 historical test windows from 57 storms, the updated track model with agency observations averaged **7.65 kt** absolute wind error, and **73.4%** of forecasts landed within 10 kt. Its stricter rapid-intensification alert caught **10 of 50** event windows and raised **18 false alarms**. The prior version caught 26 and raised 73 false alarms. With basic storm history alone, the updated model averaged 8.59 kt and flagged 11 real events with 15 false alarms. The offline app includes a working example. [Run instructions and full comparison](forecast/README.md)

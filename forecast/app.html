@@ -17,8 +17,12 @@ a{color:#086b69}label{display:block;font-weight:bold}.number{font:2.7em/1 Georgi
 <p>Start with the filled example, or paste your own history from the storm’s first observation. Use UTC timestamps, wind in knots, coordinates in degrees, distance to land in kilometres, and optional pressure in hPa.</p>
 <details><summary>Optional agency measurements</summary><p>Leave unavailable cells blank. Use only observations known by the time shown. The model accepts US wind in knots (us_wind), central pressure in hPa (us_pressure), radius of maximum winds in nautical miles (us_rmw), mean four-quadrant 34-knot wind radius in nautical miles (us_r34), IMD pressure deficit in hPa (imd_dp), and IMD current intensity number (imd_ci).</p></details>
 <textarea spellcheck="false" id="obs" name="observations" required>{{sample}}</textarea>
+<details{{guided_open}}><summary>Compare with earlier agency forecasts</summary>
+<p>To run the experimental guidance model alongside the standard forecast, paste earlier wind forecasts for the same storm and observation time. Each row needs two wind estimates from the same previous forecast cycle, one for the observation time and one for 24 hours later. Include the same storm_id in your observations.</p>
+<label for="guidance">Earlier forecasts (optional CSV)</label>
+<textarea id="guidance" name="guidance" spellcheck="false" placeholder="storm_id,time,aid,cycle,wind_at_origin_kt,wind_at_target_kt,published_utc">{{guidance}}</textarea></details>
 <button type="submit">Calculate forecast</button></form>
-<p><a href="/replay">Explore historical test storms</a></p>
+<p><a href="/guidance-example">Try the Amphan example with an earlier wind forecast</a> · <a href="/replay">Explore historical test storms</a></p>
 <p>In the 876-window historical track test with agency measurements, 73.4% of winds were within 10 kt. The alert caught 10 of 50 rapid-intensification windows, missed 40, and raised 18 false alarms.</p>
 <p>On 36 forecast windows reconstructed from 2026 IMD bulletins for Arnab and Murasu, the wind error averaged 11.81 kt. This alert missed two of the three clearly identifiable rapid-intensification windows. A below-threshold result can still precede rapid intensification.</p>
 <small>Research forecasts use the observations you enter. For current cyclone warnings in India, consult <a href="https://rsmcnewdelhi.imd.gov.in/">RSMC New Delhi (IMD)</a>.</small>

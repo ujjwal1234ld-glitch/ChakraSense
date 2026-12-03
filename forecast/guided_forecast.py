@@ -7,7 +7,7 @@ import math
 from pathlib import Path
 from statistics import median
 
-from collect_guidance import AIDS
+from collect_guidance import AIDS, FIELDS
 from history_features import get
 from joint_ri import alert, components, load_candidate
 from observations import latest, timestamp
@@ -21,7 +21,12 @@ GUIDANCE = HERE / "data/guidance.csv.gz"
 def read_guidance(stream):
     """Each entry contains wind forecast by one earlier cycle for issue time and issue + 24 h."""
     table = {}
-    for r in csv.DictReader(stream):
+    reader = csv.DictReader(stream)
+    if not reader.fieldnames or len(set(reader.fieldnames))!=len(reader.fieldnames) or not set(FIELDS)<=set(reader.fieldnames):
+        raise ValueError("The earlier forecasts CSV needs the six column names shown in the form.")
+    for r in reader:
+        if None in r or any(not (r.get(key) or "").strip() for key in FIELDS):
+            raise ValueError("Each earlier forecast needs all six values and a valid storm ID.")
         aid = r["aid"].strip()
         issue,cycle = timestamp(r["time"]),timestamp(r["cycle"])
         start,end = [float(r[k]) for k in ("wind_at_origin_kt","wind_at_target_kt")]
@@ -116,26 +121,34 @@ def output(base, est, policy):
     return wind,score,score>=policy["cut"]
 
 
+def compare_stream(track, table, policy_names):
+    ids = {(r.get("storm_id") or "").strip() for r in csv.DictReader(track)}
+    if len(ids)!=1 or "" in ids:
+        raise ValueError("Include one identical storm_id in all track observations")
+    track.seek(0)
+    issue,row = latest(track)
+    aids = table.get((ids.pop(),issue),{})
+    base = base_forecasts(row,load_model("track"),load_candidate())
+    fit = json.loads(POLICY.read_text())
+    estimate = estimates(row,aids,base,fit)
+    variants = {}
+    for name in policy_names:
+        policy = fit[name]
+        wind,score,flag = output(base,estimate,policy)
+        variants[name] = dict(issue_utc=issue.isoformat(),aids=sorted(aids),policy=name,
+                              fallback_used=None if aids else policy["fallback"],
+                              forecast_wind_kt=wind,ri_flag=flag,ri_score=score)
+    return variants
+
+
 def forecast_file(track, guidance, policy_name="joint"):
-    with track.open(encoding="utf-8-sig",newline="") as f:
-        ids = {(r.get("storm_id") or "").strip() for r in csv.DictReader(f)}
-        if len(ids)!=1 or "" in ids:
-            raise ValueError("Include one identical storm_id in all track observations")
-        f.seek(0)
-        issue,row = latest(f)
     if guidance is None:
         table = released_guidance()
     else:
         with guidance.open(encoding="utf-8-sig",newline="") as f:
             table = read_guidance(f)
-    aids = table.get((ids.pop(),issue),{})
-    base = base_forecasts(row,load_model("track"),load_candidate())
-    fit = json.loads(POLICY.read_text())
-    policy = fit[policy_name]
-    pred = output(base,estimates(row,aids,base,fit),policy)
-    return dict(issue_utc=issue.isoformat(),aids=sorted(aids),policy=policy_name,
-                fallback_used=None if aids else policy["fallback"], forecast_wind_kt=pred[0],
-                ri_flag=pred[2],ri_score=pred[1])
+    with track.open(encoding="utf-8-sig",newline="") as f:
+        return compare_stream(f,table,(policy_name,))[policy_name]
 
 
 if __name__=="__main__":
@@ -143,7 +156,7 @@ if __name__=="__main__":
     p.add_argument("track",type=Path)
     source = p.add_mutually_exclusive_group(required=True)
     source.add_argument("--guidance",type=Path,help="CSV of forecast aids for the observation time")
-    source.add_argument("--archive",action="store_true",help="Replay using bundled historical guidance")
+    source.add_argument("--archive",action="store_true",help="Replay using the restored historical guidance archive")
     p.add_argument("--policy",choices=("joint","budget","detection","allocated"),default="joint")
     args=p.parse_args()
     print(json.dumps(forecast_file(args.track,args.guidance,args.policy),indent=2))

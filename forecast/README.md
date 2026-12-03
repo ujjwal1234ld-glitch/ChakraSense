@@ -1,5 +1,7 @@
 # Run ChakraSense
 
+[New wind and RI comparison, browser example and verification](GUIDANCE_VALIDATION.md)
+
 [2026 bulletin replay, RI comparisons and prospective logging](JOINT_VALIDATION.md)
 
 ## Make a forecast
