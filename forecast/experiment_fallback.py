@@ -22,9 +22,9 @@ wind_delta_9 wind_delta_18 us_wind us_delta_12 imd_ci ci_delta_12 us_rmw us_pres
 us_r34 imd_dp""".split()
 
 
-def matrix(rows):
+def matrix(rows, features):
     return np.array([[float(row[k]) if row.get(k) not in (None, "") else np.nan
-                      for k in FEATURES] for row in rows])
+                      for k in features] for row in rows])
 
 
 def design(x, params):
@@ -33,11 +33,11 @@ def design(x, params):
     return np.column_stack([np.ones(len(x)), z, np.maximum(z, 0), np.isnan(x)])
 
 
-def fit(rows):
-    x = matrix(rows)
+def fit(rows, features=FEATURES):
+    x = matrix(rows, features)
     center = np.nan_to_num(np.nanmedian(x, axis=0))
     scale = np.nanstd(x, axis=0)
-    params = dict(features=FEATURES, center=center.tolist(),
+    params = dict(features=features, center=center.tolist(),
                   scale=np.where(scale > 0, scale, 1).tolist())
     a = design(x, params)
     y = np.array([int(row["ri"]) for row in rows])
@@ -56,7 +56,7 @@ def fit(rows):
 
 
 def scores(rows, model):
-    return design(matrix(rows), model) @ model["weights"]
+    return design(matrix(rows, model["features"]), model) @ model["weights"]
 
 
 def select_cut(rows, model):
