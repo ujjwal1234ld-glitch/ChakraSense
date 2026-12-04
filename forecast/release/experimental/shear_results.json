@@ -1,0 +1,108 @@
+{
+  "coverage": {
+    "train": {
+      "total": 2997,
+      "matched": 1919,
+      "matched_ri": 174,
+      "matched_storms": 112
+    },
+    "development": {
+      "total": 818,
+      "matched": 642,
+      "matched_ri": 49,
+      "matched_storms": 22
+    },
+    "test": {
+      "total": 876,
+      "matched": 208,
+      "matched_ri": 23,
+      "matched_storms": 10
+    }
+  },
+  "ships_sha256": "f252f0d96ef9b2c1ac0b4cfc8bb9d5e3a02130c06d45eeeef47f217f1415dcf2",
+  "ibtracs_sha256": "34b6a7ead2fb30c2986eff8274aed498958eceb9664dbaf99ed117b0a70bd97b",
+  "control": {
+    "development": {
+      "windows": 642,
+      "hits": 2,
+      "misses": 47,
+      "false_alarms": 6,
+      "ri_storms_caught": 1,
+      "development_false_alarm_limit": 7,
+      "minimum_false_alarms_for_one_hit": 3
+    },
+    "threshold": -0.9896287931426442,
+    "eligible_baseline": {
+      "windows": 53,
+      "hits": 0,
+      "misses": 6,
+      "false_alarms": 1,
+      "ri_storms_caught": 0
+    },
+    "eligible_candidate": {
+      "windows": 53,
+      "hits": 0,
+      "misses": 6,
+      "false_alarms": 1,
+      "ri_storms_caught": 0
+    },
+    "all_historical": {
+      "windows": 876,
+      "hits": 29,
+      "misses": 21,
+      "false_alarms": 27,
+      "ri_storms_caught": 5
+    }
+  },
+  "with_shear": {
+    "development": {
+      "windows": 642,
+      "hits": 8,
+      "misses": 41,
+      "false_alarms": 7,
+      "ri_storms_caught": 2,
+      "development_false_alarm_limit": 7,
+      "minimum_false_alarms_for_one_hit": 1
+    },
+    "threshold": -0.7540507658216569,
+    "eligible_baseline": {
+      "windows": 53,
+      "hits": 0,
+      "misses": 6,
+      "false_alarms": 1,
+      "ri_storms_caught": 0
+    },
+    "eligible_candidate": {
+      "windows": 53,
+      "hits": 1,
+      "misses": 5,
+      "false_alarms": 0,
+      "ri_storms_caught": 1
+    },
+    "all_historical": {
+      "windows": 876,
+      "hits": 30,
+      "misses": 20,
+      "false_alarms": 26,
+      "ri_storms_caught": 5
+    }
+  },
+  "issued_shear_pilot": {
+    "candidate": {
+      "windows": 3,
+      "hits": 0,
+      "misses": 2,
+      "false_alarms": 0,
+      "ri_storms_caught": 0
+    },
+    "baseline": {
+      "windows": 3,
+      "hits": 1,
+      "misses": 1,
+      "false_alarms": 0,
+      "ri_storms_caught": 1
+    },
+    "endpoint_disagreements": 0,
+    "source_bulletins": 3
+  }
+}
