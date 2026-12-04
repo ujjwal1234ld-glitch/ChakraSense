@@ -1,0 +1,4 @@
+storm,observed_utc,published_utc,low_kt,high_kt,source
+Arnab,2026-10-25T06:00:00.000Z,2026-10-25T09:30:00.000Z,10,20,https://mausam.imd.gov.in/backend/assets/cyclone_pdf/Tropical_Weather_Outlook_based_on_0600_UTC_of_25_10_2026.pdf
+Arnab,2026-10-25T12:00:00.000Z,2026-10-25T16:30:00.000Z,10,15,https://mausam.imd.gov.in/backend/assets/cyclone_pdf/Tropical_Weather_Outlook_based_on_1200_UTC_of_25_10_2026.pdf
+Arnab,2026-10-26T00:00:00.000Z,2026-10-26T03:00:00.000Z,10,15,https://mausam.imd.gov.in/backend/assets/cyclone_pdf/Tropical_Weather_Outlook_based_on_0000_UTC_of_26_10_2026.pdf
