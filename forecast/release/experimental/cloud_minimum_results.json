@@ -1,0 +1,533 @@
+{
+  "coverage": {
+    "train": {
+      "windows": 1090,
+      "storms": 69,
+      "ri": 80
+    },
+    "development": {
+      "windows": 82,
+      "storms": 4,
+      "ri": 10
+    },
+    "test": {
+      "windows": 136,
+      "storms": 6,
+      "ri": 11
+    }
+  },
+  "cases": [
+    {
+      "storm_id": "2023292N11063",
+      "time": "2023-10-22T21:00:00+00:00",
+      "ri": 0,
+      "current_wind": 95.0,
+      "guidance": "CTCX JTWC",
+      "baseline": false,
+      "split": "historical",
+      "analysis": "2023-10-22T15:00:00+00:00",
+      "issued": "2023-10-22T17:00:00+00:00",
+      "low": -90.0,
+      "high": -90.0,
+      "wind": false,
+      "wind_and_cloud": false
+    },
+    {
+      "storm_id": "2023292N11063",
+      "time": "2023-10-23T00:00:00+00:00",
+      "ri": 0,
+      "current_wind": 90.0,
+      "guidance": "CTCX JTWC",
+      "baseline": false,
+      "split": "historical",
+      "analysis": "2023-10-22T18:00:00+00:00",
+      "issued": "2023-10-22T21:00:00+00:00",
+      "low": -90.0,
+      "high": -90.0,
+      "wind": false,
+      "wind_and_cloud": false
+    },
+    {
+      "storm_id": "2023292N11063",
+      "time": "2023-10-23T03:00:00+00:00",
+      "ri": 0,
+      "current_wind": 85.0,
+      "guidance": "CTCX JTWC",
+      "baseline": false,
+      "split": "historical",
+      "analysis": "2023-10-22T18:00:00+00:00",
+      "issued": "2023-10-22T21:00:00+00:00",
+      "low": -90.0,
+      "high": -90.0,
+      "wind": false,
+      "wind_and_cloud": false
+    },
+    {
+      "storm_id": "2023292N11063",
+      "time": "2023-10-23T06:00:00+00:00",
+      "ri": 0,
+      "current_wind": 80.0,
+      "guidance": "CTCX JTWC",
+      "baseline": false,
+      "split": "historical",
+      "analysis": "2023-10-23T00:00:00+00:00",
+      "issued": "2023-10-23T03:00:00+00:00",
+      "low": -85.0,
+      "high": -85.0,
+      "wind": false,
+      "wind_and_cloud": false
+    },
+    {
+      "storm_id": "2023292N11063",
+      "time": "2023-10-23T09:00:00+00:00",
+      "ri": 0,
+      "current_wind": 80.0,
+      "guidance": "CTCX JTWC",
+      "baseline": false,
+      "split": "historical",
+      "analysis": "2023-10-23T00:00:00+00:00",
+      "issued": "2023-10-23T03:00:00+00:00",
+      "low": -85.0,
+      "high": -85.0,
+      "wind": false,
+      "wind_and_cloud": false
+    },
+    {
+      "storm_id": "2023292N11063",
+      "time": "2023-10-23T12:00:00+00:00",
+      "ri": 0,
+      "current_wind": 75.0,
+      "guidance": "CTCX JTWC",
+      "baseline": false,
+      "split": "historical",
+      "analysis": "2023-10-23T00:00:00+00:00",
+      "issued": "2023-10-23T03:00:00+00:00",
+      "low": -85.0,
+      "high": -85.0,
+      "wind": false,
+      "wind_and_cloud": false
+    },
+    {
+      "storm_id": "2023293N12089",
+      "time": "2023-10-22T21:00:00+00:00",
+      "ri": 0,
+      "current_wind": 30.0,
+      "guidance": "",
+      "baseline": false,
+      "split": "historical",
+      "analysis": "2023-10-22T15:00:00+00:00",
+      "issued": "2023-10-22T17:00:00+00:00",
+      "low": -93.0,
+      "high": -93.0,
+      "wind": false,
+      "wind_and_cloud": false
+    },
+    {
+      "storm_id": "2023293N12089",
+      "time": "2023-10-23T00:00:00+00:00",
+      "ri": 0,
+      "current_wind": 30.0,
+      "guidance": "",
+      "baseline": false,
+      "split": "historical",
+      "analysis": "2023-10-22T18:00:00+00:00",
+      "issued": "2023-10-22T21:00:00+00:00",
+      "low": -93.0,
+      "high": -93.0,
+      "wind": false,
+      "wind_and_cloud": false
+    },
+    {
+      "storm_id": "2023293N12089",
+      "time": "2023-10-23T03:00:00+00:00",
+      "ri": 1,
+      "current_wind": 30.0,
+      "guidance": "",
+      "baseline": false,
+      "split": "historical",
+      "analysis": "2023-10-22T18:00:00+00:00",
+      "issued": "2023-10-22T21:00:00+00:00",
+      "low": -93.0,
+      "high": -93.0,
+      "wind": false,
+      "wind_and_cloud": false
+    },
+    {
+      "storm_id": "2023293N12089",
+      "time": "2023-10-23T06:00:00+00:00",
+      "ri": 1,
+      "current_wind": 30.0,
+      "guidance": "",
+      "baseline": false,
+      "split": "historical",
+      "analysis": "2023-10-23T00:00:00+00:00",
+      "issued": "2023-10-23T03:00:00+00:00",
+      "low": -93.0,
+      "high": -93.0,
+      "wind": false,
+      "wind_and_cloud": false
+    },
+    {
+      "storm_id": "2023293N12089",
+      "time": "2023-10-23T09:00:00+00:00",
+      "ri": 1,
+      "current_wind": 30.0,
+      "guidance": "",
+      "baseline": false,
+      "split": "historical",
+      "analysis": "2023-10-23T00:00:00+00:00",
+      "issued": "2023-10-23T03:00:00+00:00",
+      "low": -93.0,
+      "high": -93.0,
+      "wind": false,
+      "wind_and_cloud": false
+    },
+    {
+      "storm_id": "2023293N12089",
+      "time": "2023-10-23T12:00:00+00:00",
+      "ri": 0,
+      "current_wind": 35.0,
+      "guidance": "",
+      "baseline": false,
+      "split": "historical",
+      "analysis": "2023-10-23T00:00:00+00:00",
+      "issued": "2023-10-23T03:00:00+00:00",
+      "low": -93.0,
+      "high": -93.0,
+      "wind": false,
+      "wind_and_cloud": false
+    },
+    {
+      "storm_id": "2023293N12089",
+      "time": "2023-10-23T15:00:00+00:00",
+      "ri": 0,
+      "current_wind": 40.0,
+      "guidance": "",
+      "baseline": false,
+      "split": "historical",
+      "analysis": "2023-10-23T09:00:00+00:00",
+      "issued": "2023-10-23T11:00:00+00:00",
+      "low": -92.0,
+      "high": -92.0,
+      "wind": false,
+      "wind_and_cloud": false
+    },
+    {
+      "storm_id": "2023293N12089",
+      "time": "2023-10-23T18:00:00+00:00",
+      "ri": 0,
+      "current_wind": 40.0,
+      "guidance": "CTCX",
+      "baseline": false,
+      "split": "historical",
+      "analysis": "2023-10-23T09:00:00+00:00",
+      "issued": "2023-10-23T11:00:00+00:00",
+      "low": -92.0,
+      "high": -92.0,
+      "wind": false,
+      "wind_and_cloud": false
+    },
+    {
+      "storm_id": "2023293N12089",
+      "time": "2023-10-23T21:00:00+00:00",
+      "ri": 0,
+      "current_wind": 50.0,
+      "guidance": "CTCX",
+      "baseline": false,
+      "split": "historical",
+      "analysis": "2023-10-23T09:00:00+00:00",
+      "issued": "2023-10-23T11:00:00+00:00",
+      "low": -92.0,
+      "high": -92.0,
+      "wind": false,
+      "wind_and_cloud": false
+    },
+    {
+      "storm_id": "Murasu",
+      "time": "2026-11-02T09:00:00+00:00",
+      "ri": 0,
+      "current_wind": 55.0,
+      "guidance": "",
+      "baseline": false,
+      "split": "bulletins",
+      "analysis": "2026-11-02T03:00:00+00:00",
+      "issued": "2026-11-02T07:30:00+00:00",
+      "low": -90.0,
+      "high": -70.0,
+      "wind": false,
+      "wind_and_cloud": false
+    },
+    {
+      "storm_id": "Murasu",
+      "time": "2026-11-02T12:00:00+00:00",
+      "ri": 0,
+      "current_wind": 55.0,
+      "guidance": "",
+      "baseline": false,
+      "split": "bulletins",
+      "analysis": "2026-11-02T03:00:00+00:00",
+      "issued": "2026-11-02T07:30:00+00:00",
+      "low": -90.0,
+      "high": -70.0,
+      "wind": false,
+      "wind_and_cloud": false
+    },
+    {
+      "storm_id": "Murasu",
+      "time": "2026-11-02T15:00:00+00:00",
+      "ri": 0,
+      "current_wind": 55.0,
+      "guidance": "",
+      "baseline": false,
+      "split": "bulletins",
+      "analysis": "2026-11-02T03:00:00+00:00",
+      "issued": "2026-11-02T07:30:00+00:00",
+      "low": -90.0,
+      "high": -70.0,
+      "wind": false,
+      "wind_and_cloud": false
+    },
+    {
+      "storm_id": "Murasu",
+      "time": "2026-11-02T18:00:00+00:00",
+      "ri": 0,
+      "current_wind": 55.0,
+      "guidance": "",
+      "baseline": false,
+      "split": "bulletins",
+      "analysis": "2026-11-02T12:00:00+00:00",
+      "issued": "2026-11-02T15:00:00+00:00",
+      "low": -90.0,
+      "high": -70.0,
+      "wind": false,
+      "wind_and_cloud": false
+    },
+    {
+      "storm_id": "Murasu",
+      "time": "2026-11-03T00:00:00+00:00",
+      "ri": 0,
+      "current_wind": 55.0,
+      "guidance": "JTWC",
+      "baseline": false,
+      "split": "bulletins",
+      "analysis": "2026-11-02T12:00:00+00:00",
+      "issued": "2026-11-02T15:00:00+00:00",
+      "low": -90.0,
+      "high": -70.0,
+      "wind": false,
+      "wind_and_cloud": false
+    }
+  ],
+  "profiles": {
+    "wind": {
+      "development": {
+        "windows": 82,
+        "hits": 0,
+        "misses": 10,
+        "false_alarms": 0,
+        "ri_storms_caught": 0,
+        "development_false_alarm_limit": 0,
+        "minimum_false_alarms_for_one_hit": 27
+      },
+      "threshold": -2.1914121679573353,
+      "model": {
+        "features": [
+          "current_wind"
+        ],
+        "center": [
+          35.0
+        ],
+        "scale": [
+          20.051864407664983
+        ],
+        "weights": [
+          -2.569079248341328,
+          0.2673388158046185,
+          -0.1663664279766382,
+          0.0
+        ]
+      },
+      "satellite_test": {
+        "windows": 136,
+        "hits": 0,
+        "misses": 11,
+        "false_alarms": 5,
+        "ri_storms_caught": 0
+      },
+      "bulletin_pilot": {
+        "historical": {
+          "baseline": {
+            "windows": 7,
+            "hits": 0,
+            "misses": 3,
+            "false_alarms": 0,
+            "ri_storms_caught": 0
+          },
+          "candidate": {
+            "windows": 7,
+            "hits": 0,
+            "misses": 3,
+            "false_alarms": 0,
+            "ri_storms_caught": 0
+          },
+          "ambiguous": 0
+        },
+        "bulletins": {
+          "baseline": {
+            "windows": 4,
+            "hits": 0,
+            "misses": 0,
+            "false_alarms": 0,
+            "ri_storms_caught": 0
+          },
+          "candidate": {
+            "windows": 4,
+            "hits": 0,
+            "misses": 0,
+            "false_alarms": 0,
+            "ri_storms_caught": 0
+          },
+          "ambiguous": 0
+        }
+      }
+    },
+    "wind_and_cloud": {
+      "development": {
+        "windows": 82,
+        "hits": 0,
+        "misses": 10,
+        "false_alarms": 0,
+        "ri_storms_caught": 0,
+        "development_false_alarm_limit": 0,
+        "minimum_false_alarms_for_one_hit": 22
+      },
+      "threshold": -2.1140011657985216,
+      "model": {
+        "features": [
+          "current_wind",
+          "minimum_c"
+        ],
+        "center": [
+          35.0,
+          -83.11223499999997
+        ],
+        "scale": [
+          20.051864407664983,
+          4.99817567695176
+        ],
+        "weights": [
+          -2.39048083559159,
+          0.2574323538752095,
+          0.09577593433410965,
+          -0.170331536187368,
+          -0.448732259584851,
+          0.0,
+          0.0
+        ]
+      },
+      "satellite_test": {
+        "windows": 136,
+        "hits": 0,
+        "misses": 11,
+        "false_alarms": 0,
+        "ri_storms_caught": 0
+      },
+      "bulletin_pilot": {
+        "historical": {
+          "baseline": {
+            "windows": 7,
+            "hits": 0,
+            "misses": 3,
+            "false_alarms": 0,
+            "ri_storms_caught": 0
+          },
+          "candidate": {
+            "windows": 7,
+            "hits": 0,
+            "misses": 3,
+            "false_alarms": 0,
+            "ri_storms_caught": 0
+          },
+          "ambiguous": 0
+        },
+        "bulletins": {
+          "baseline": {
+            "windows": 4,
+            "hits": 0,
+            "misses": 0,
+            "false_alarms": 0,
+            "ri_storms_caught": 0
+          },
+          "candidate": {
+            "windows": 4,
+            "hits": 0,
+            "misses": 0,
+            "false_alarms": 0,
+            "ri_storms_caught": 0
+          },
+          "ambiguous": 0
+        }
+      }
+    },
+    "cloud_structure": {
+      "development": {
+        "windows": 82,
+        "hits": 1,
+        "misses": 9,
+        "false_alarms": 0,
+        "ri_storms_caught": 1,
+        "development_false_alarm_limit": 0,
+        "minimum_false_alarms_for_one_hit": 0
+      },
+      "threshold": -1.077369522533285,
+      "model": {
+        "features": [
+          "current_wind",
+          "minimum_c",
+          "cold_fraction",
+          "contrast_k",
+          "change_6h_k"
+        ],
+        "center": [
+          35.0,
+          -83.11223499999997,
+          0.27777778,
+          -26.0064085,
+          0.60903168
+        ],
+        "scale": [
+          20.051864407664983,
+          4.99817567695176,
+          0.14943897461923433,
+          10.3855691321172,
+          6.262986946454102
+        ],
+        "weights": [
+          -2.4415163835888922,
+          0.11629163567423001,
+          0.05806025819435161,
+          0.10261424271906172,
+          -0.6242471405761634,
+          -0.2414300128348404,
+          -0.2399583645902485,
+          -0.36907506254172906,
+          -0.257732396551654,
+          -0.07642910340787887,
+          0.37576859543938934,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "satellite_test": {
+        "windows": 136,
+        "hits": 0,
+        "misses": 11,
+        "false_alarms": 0,
+        "ri_storms_caught": 0
+      }
+    }
+  }
+}
