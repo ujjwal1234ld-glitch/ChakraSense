@@ -64,7 +64,7 @@
       "development_false_alarm_limit": 7,
       "minimum_false_alarms_for_one_hit": 1
     },
-    "threshold": -0.7540507658216569,
+    "threshold": -0.7540507658216573,
     "eligible_baseline": {
       "windows": 53,
       "hits": 0,
@@ -104,5 +104,515 @@
     },
     "endpoint_disagreements": 0,
     "source_bulletins": 3
+  },
+  "missed_storm_sensitivity": {
+    "shear_breakpoints_kt": [
+      0.0,
+      15.8,
+      46.41997903915717
+    ],
+    "summary": {
+      "windows": 69,
+      "actual_ri": 6,
+      "baseline_false_alarms": 2,
+      "ri_eligible": 5,
+      "ri_can_alert": 0,
+      "non_ri_eligible": 17,
+      "non_ri_can_alert": 13
+    },
+    "cases": [
+      {
+        "storm": "2020326N11063",
+        "issue_utc": "2020-11-21T18:00:00+00:00",
+        "guidance": "",
+        "actual_ri": true,
+        "min_margin": -8.344598945280929,
+        "max_margin": -1.0557294559507346,
+        "can_alert": false
+      },
+      {
+        "storm": "2020326N11063",
+        "issue_utc": "2020-11-22T00:00:00+00:00",
+        "guidance": "JTWC",
+        "actual_ri": false
+      },
+      {
+        "storm": "2020326N11063",
+        "issue_utc": "2020-11-22T03:00:00+00:00",
+        "guidance": "JTWC",
+        "actual_ri": false
+      },
+      {
+        "storm": "2020326N11063",
+        "issue_utc": "2020-11-22T06:00:00+00:00",
+        "guidance": "HWRF JTWC",
+        "actual_ri": false
+      },
+      {
+        "storm": "2020326N11063",
+        "issue_utc": "2020-11-22T12:00:00+00:00",
+        "guidance": "HWRF JTWC",
+        "actual_ri": false
+      },
+      {
+        "storm": "2020326N11063",
+        "issue_utc": "2020-11-22T18:00:00+00:00",
+        "guidance": "HWRF JTWC",
+        "actual_ri": false
+      },
+      {
+        "storm": "2020326N11063",
+        "issue_utc": "2020-11-23T00:00:00+00:00",
+        "guidance": "HWRF JTWC",
+        "actual_ri": false
+      },
+      {
+        "storm": "2020326N11063",
+        "issue_utc": "2020-11-23T03:00:00+00:00",
+        "guidance": "HWRF JTWC",
+        "actual_ri": false
+      },
+      {
+        "storm": "2021267N18094",
+        "issue_utc": "2021-09-24T12:00:00+00:00",
+        "guidance": "",
+        "actual_ri": false,
+        "min_margin": -7.718589748274325,
+        "max_margin": -0.4297202589441309,
+        "can_alert": false
+      },
+      {
+        "storm": "2021267N18094",
+        "issue_utc": "2021-09-24T18:00:00+00:00",
+        "guidance": "CTCX HWRF",
+        "actual_ri": false
+      },
+      {
+        "storm": "2021267N18094",
+        "issue_utc": "2021-09-25T00:00:00+00:00",
+        "guidance": "CTCX HWRF",
+        "actual_ri": false
+      },
+      {
+        "storm": "2021267N18094",
+        "issue_utc": "2021-09-25T03:00:00+00:00",
+        "guidance": "CTCX HWRF",
+        "actual_ri": false
+      },
+      {
+        "storm": "2021267N18094",
+        "issue_utc": "2021-09-25T06:00:00+00:00",
+        "guidance": "CTCX HWRF",
+        "actual_ri": false
+      },
+      {
+        "storm": "2021267N18094",
+        "issue_utc": "2021-09-25T12:00:00+00:00",
+        "guidance": "CTCX HWRF",
+        "actual_ri": false
+      },
+      {
+        "storm": "2021267N18094",
+        "issue_utc": "2021-09-25T15:00:00+00:00",
+        "guidance": "CTCX HWRF",
+        "actual_ri": false
+      },
+      {
+        "storm": "2021267N18094",
+        "issue_utc": "2021-09-25T18:00:00+00:00",
+        "guidance": "CTCX HWRF",
+        "actual_ri": false
+      },
+      {
+        "storm": "2021267N18094",
+        "issue_utc": "2021-09-25T21:00:00+00:00",
+        "guidance": "CTCX",
+        "actual_ri": false
+      },
+      {
+        "storm": "2021267N18094",
+        "issue_utc": "2021-09-26T00:00:00+00:00",
+        "guidance": "CTCX HWRF",
+        "actual_ri": false
+      },
+      {
+        "storm": "2021267N18094",
+        "issue_utc": "2021-09-26T03:00:00+00:00",
+        "guidance": "CTCX HWRF",
+        "actual_ri": false
+      },
+      {
+        "storm": "2021267N18094",
+        "issue_utc": "2021-09-26T06:00:00+00:00",
+        "guidance": "CTCX HWRF",
+        "actual_ri": false
+      },
+      {
+        "storm": "2021267N18094",
+        "issue_utc": "2021-09-26T12:00:00+00:00",
+        "guidance": "CTCX HWRF",
+        "actual_ri": false
+      },
+      {
+        "storm": "2021267N18094",
+        "issue_utc": "2021-09-26T18:00:00+00:00",
+        "guidance": "CTCX HWRF",
+        "actual_ri": false
+      },
+      {
+        "storm": "2021267N18094",
+        "issue_utc": "2021-09-27T00:00:00+00:00",
+        "guidance": "CTCX HWRF",
+        "actual_ri": false
+      },
+      {
+        "storm": "2021267N18094",
+        "issue_utc": "2021-09-27T03:00:00+00:00",
+        "guidance": "CTCX HWRF",
+        "actual_ri": false
+      },
+      {
+        "storm": "2021267N18094",
+        "issue_utc": "2021-09-30T00:00:00+00:00",
+        "guidance": "",
+        "actual_ri": false,
+        "min_margin": -9.5138773308027,
+        "max_margin": -2.2250078414725047,
+        "can_alert": false
+      },
+      {
+        "storm": "2021267N18094",
+        "issue_utc": "2021-09-30T03:00:00+00:00",
+        "guidance": "",
+        "actual_ri": false,
+        "min_margin": -9.481429827031196,
+        "max_margin": -2.192560337701,
+        "can_alert": false
+      },
+      {
+        "storm": "2021267N18094",
+        "issue_utc": "2021-09-30T06:00:00+00:00",
+        "guidance": "",
+        "actual_ri": false,
+        "min_margin": -9.138563657062665,
+        "max_margin": -1.849694167732472,
+        "can_alert": false
+      },
+      {
+        "storm": "2021267N18094",
+        "issue_utc": "2021-09-30T12:00:00+00:00",
+        "guidance": "",
+        "actual_ri": true,
+        "bulletin_issued_utc": "2021-09-30T06:30:00Z",
+        "shear_description": null,
+        "min_margin": -9.106882295199988,
+        "max_margin": -1.8180128058697946,
+        "can_alert": false
+      },
+      {
+        "storm": "2021267N18094",
+        "issue_utc": "2021-09-30T18:00:00+00:00",
+        "guidance": "CTCX",
+        "actual_ri": true
+      },
+      {
+        "storm": "2021267N18094",
+        "issue_utc": "2021-10-01T00:00:00+00:00",
+        "guidance": "CTCX",
+        "actual_ri": false
+      },
+      {
+        "storm": "2021267N18094",
+        "issue_utc": "2021-10-01T03:00:00+00:00",
+        "guidance": "CTCX",
+        "actual_ri": false
+      },
+      {
+        "storm": "2021267N18094",
+        "issue_utc": "2021-10-01T06:00:00+00:00",
+        "guidance": "CTCX",
+        "actual_ri": false
+      },
+      {
+        "storm": "2021267N18094",
+        "issue_utc": "2021-10-01T09:00:00+00:00",
+        "guidance": "CTCX",
+        "actual_ri": false
+      },
+      {
+        "storm": "2021267N18094",
+        "issue_utc": "2021-10-01T12:00:00+00:00",
+        "guidance": "CTCX HWRF",
+        "actual_ri": false
+      },
+      {
+        "storm": "2021267N18094",
+        "issue_utc": "2021-10-01T15:00:00+00:00",
+        "guidance": "HWRF",
+        "actual_ri": false
+      },
+      {
+        "storm": "2021267N18094",
+        "issue_utc": "2021-10-01T18:00:00+00:00",
+        "guidance": "HWRF",
+        "actual_ri": false
+      },
+      {
+        "storm": "2021267N18094",
+        "issue_utc": "2021-10-01T21:00:00+00:00",
+        "guidance": "HWRF",
+        "actual_ri": false
+      },
+      {
+        "storm": "2021267N18094",
+        "issue_utc": "2021-10-02T00:00:00+00:00",
+        "guidance": "HWRF",
+        "actual_ri": false
+      },
+      {
+        "storm": "2021267N18094",
+        "issue_utc": "2021-10-02T03:00:00+00:00",
+        "guidance": "HWRF",
+        "actual_ri": false
+      },
+      {
+        "storm": "2021267N18094",
+        "issue_utc": "2021-10-02T06:00:00+00:00",
+        "guidance": "HWRF",
+        "actual_ri": false
+      },
+      {
+        "storm": "2021267N18094",
+        "issue_utc": "2021-10-02T09:00:00+00:00",
+        "guidance": "HWRF",
+        "actual_ri": false
+      },
+      {
+        "storm": "2021267N18094",
+        "issue_utc": "2021-10-02T12:00:00+00:00",
+        "guidance": "HWRF",
+        "actual_ri": false
+      },
+      {
+        "storm": "2021267N18094",
+        "issue_utc": "2021-10-02T15:00:00+00:00",
+        "guidance": "HWRF",
+        "actual_ri": false
+      },
+      {
+        "storm": "2021267N18094",
+        "issue_utc": "2021-10-02T18:00:00+00:00",
+        "guidance": "HWRF",
+        "actual_ri": false
+      },
+      {
+        "storm": "2021267N18094",
+        "issue_utc": "2021-10-02T21:00:00+00:00",
+        "guidance": "HWRF",
+        "actual_ri": false
+      },
+      {
+        "storm": "2021267N18094",
+        "issue_utc": "2021-10-03T00:00:00+00:00",
+        "guidance": "HWRF",
+        "actual_ri": false
+      },
+      {
+        "storm": "2021267N18094",
+        "issue_utc": "2021-10-03T03:00:00+00:00",
+        "guidance": "HWRF",
+        "actual_ri": false
+      },
+      {
+        "storm": "2021267N18094",
+        "issue_utc": "2021-10-03T06:00:00+00:00",
+        "guidance": "HWRF",
+        "actual_ri": false
+      },
+      {
+        "storm": "2023293N12089",
+        "issue_utc": "2023-10-21T18:00:00+00:00",
+        "guidance": "",
+        "actual_ri": false,
+        "min_margin": -7.06464680797222,
+        "max_margin": 0.22422268135797563,
+        "can_alert": true
+      },
+      {
+        "storm": "2023293N12089",
+        "issue_utc": "2023-10-21T21:00:00+00:00",
+        "guidance": "",
+        "actual_ri": false,
+        "min_margin": -7.091237642319208,
+        "max_margin": 0.19763184701098713,
+        "can_alert": true
+      },
+      {
+        "storm": "2023293N12089",
+        "issue_utc": "2023-10-22T00:00:00+00:00",
+        "guidance": "",
+        "actual_ri": false,
+        "min_margin": -6.7872525528607515,
+        "max_margin": 0.5016169364694445,
+        "can_alert": true
+      },
+      {
+        "storm": "2023293N12089",
+        "issue_utc": "2023-10-22T03:00:00+00:00",
+        "guidance": "",
+        "actual_ri": false,
+        "min_margin": -6.826339447032553,
+        "max_margin": 0.4625300422976425,
+        "can_alert": true
+      },
+      {
+        "storm": "2023293N12089",
+        "issue_utc": "2023-10-22T06:00:00+00:00",
+        "guidance": "",
+        "actual_ri": false,
+        "min_margin": -6.909127846267769,
+        "max_margin": 0.37974164306242575,
+        "can_alert": true
+      },
+      {
+        "storm": "2023293N12089",
+        "issue_utc": "2023-10-22T09:00:00+00:00",
+        "guidance": "",
+        "actual_ri": false,
+        "min_margin": -6.986012476195407,
+        "max_margin": 0.3028570131347883,
+        "can_alert": true
+      },
+      {
+        "storm": "2023293N12089",
+        "issue_utc": "2023-10-22T12:00:00+00:00",
+        "guidance": "",
+        "actual_ri": false,
+        "min_margin": -6.665672655045538,
+        "max_margin": 0.6231968342846577,
+        "can_alert": true
+      },
+      {
+        "storm": "2023293N12089",
+        "issue_utc": "2023-10-22T15:00:00+00:00",
+        "guidance": "",
+        "actual_ri": false,
+        "min_margin": -6.8056323371964895,
+        "max_margin": 0.4832371521337058,
+        "can_alert": true
+      },
+      {
+        "storm": "2023293N12089",
+        "issue_utc": "2023-10-22T18:00:00+00:00",
+        "guidance": "",
+        "actual_ri": false,
+        "min_margin": -6.993230659095708,
+        "max_margin": 0.2956388302344869,
+        "can_alert": true
+      },
+      {
+        "storm": "2023293N12089",
+        "issue_utc": "2023-10-22T21:00:00+00:00",
+        "guidance": "",
+        "actual_ri": false,
+        "min_margin": -7.027333445696868,
+        "max_margin": 0.2615360436333267,
+        "can_alert": true
+      },
+      {
+        "storm": "2023293N12089",
+        "issue_utc": "2023-10-23T00:00:00+00:00",
+        "guidance": "",
+        "actual_ri": false,
+        "bulletin_issued_utc": "2023-10-22T21:00:00Z",
+        "shear_description": "low to moderate over the south and central Bay of Bengal",
+        "min_margin": -7.231406866481666,
+        "max_margin": 0.05746262284852932,
+        "can_alert": true
+      },
+      {
+        "storm": "2023293N12089",
+        "issue_utc": "2023-10-23T03:00:00+00:00",
+        "guidance": "",
+        "actual_ri": true,
+        "bulletin_issued_utc": "2023-10-22T21:00:00Z",
+        "shear_description": "low to moderate over the south and central Bay of Bengal",
+        "min_margin": -7.3072419661380765,
+        "max_margin": -0.0183724768078799,
+        "can_alert": false
+      },
+      {
+        "storm": "2023293N12089",
+        "issue_utc": "2023-10-23T06:00:00+00:00",
+        "guidance": "",
+        "actual_ri": true,
+        "bulletin_issued_utc": "2023-10-23T03:00:00Z",
+        "shear_description": "low to moderate over the Bay of Bengal",
+        "min_margin": -7.432911058550514,
+        "max_margin": -0.14404156922031652,
+        "can_alert": false
+      },
+      {
+        "storm": "2023293N12089",
+        "issue_utc": "2023-10-23T09:00:00+00:00",
+        "guidance": "",
+        "actual_ri": true,
+        "bulletin_issued_utc": "2023-10-23T03:00:00Z",
+        "shear_description": "low to moderate over the Bay of Bengal",
+        "min_margin": -7.548230347840646,
+        "max_margin": -0.2593608585104499,
+        "can_alert": false
+      },
+      {
+        "storm": "2023293N12089",
+        "issue_utc": "2023-10-23T12:00:00+00:00",
+        "guidance": "",
+        "actual_ri": false,
+        "bulletin_issued_utc": "2023-10-23T03:00:00Z",
+        "shear_description": "low to moderate over the Bay of Bengal",
+        "min_margin": -7.2741736036206595,
+        "max_margin": 0.014695885709535061,
+        "can_alert": true
+      },
+      {
+        "storm": "2023293N12089",
+        "issue_utc": "2023-10-23T15:00:00+00:00",
+        "guidance": "",
+        "actual_ri": false,
+        "min_margin": -7.216082108053167,
+        "max_margin": 0.07278738127702877,
+        "can_alert": true
+      },
+      {
+        "storm": "2023293N12089",
+        "issue_utc": "2023-10-23T18:00:00+00:00",
+        "guidance": "CTCX",
+        "actual_ri": false
+      },
+      {
+        "storm": "2023293N12089",
+        "issue_utc": "2023-10-23T21:00:00+00:00",
+        "guidance": "CTCX",
+        "actual_ri": false
+      },
+      {
+        "storm": "2023293N12089",
+        "issue_utc": "2023-10-24T00:00:00+00:00",
+        "guidance": "CTCX JTWC",
+        "actual_ri": false
+      },
+      {
+        "storm": "2023293N12089",
+        "issue_utc": "2023-10-24T03:00:00+00:00",
+        "guidance": "CTCX JTWC",
+        "actual_ri": false
+      },
+      {
+        "storm": "2023293N12089",
+        "issue_utc": "2023-10-24T06:00:00+00:00",
+        "guidance": "CTCX JTWC",
+        "actual_ri": false
+      }
+    ]
   }
 }
