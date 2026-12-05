@@ -1,0 +1,555 @@
+{
+  "coverage": {
+    "train": {
+      "total": 2997,
+      "matched": 1130,
+      "storms": 59,
+      "matched_ri": 114
+    },
+    "development": {
+      "total": 818,
+      "matched": 627,
+      "storms": 22,
+      "matched_ri": 44
+    },
+    "test": {
+      "total": 876,
+      "matched": 199,
+      "storms": 9,
+      "matched_ri": 23
+    }
+  },
+  "ships_sha256": "f252f0d96ef9b2c1ac0b4cfc8bb9d5e3a02130c06d45eeeef47f217f1415dcf2",
+  "tracks_sha256": "34b6a7ead2fb30c2986eff8274aed498958eceb9664dbaf99ed117b0a70bd97b",
+  "baseline": {
+    "windows": 876,
+    "hits": 29,
+    "misses": 21,
+    "false_alarms": 27,
+    "ri_storms_caught": 5
+  },
+  "baseline_on_applied": {
+    "windows": 46,
+    "hits": 0,
+    "misses": 6,
+    "false_alarms": 1,
+    "ri_storms_caught": 0
+  },
+  "wind_mae_kt": 6.412616036449772,
+  "missed_storms": {
+    "2020326N11063": {
+      "ri": 1,
+      "paired": 1,
+      "eligible": 1
+    },
+    "2021267N18094": {
+      "ri": 2,
+      "paired": 2,
+      "eligible": 1
+    },
+    "2023293N12089": {
+      "ri": 3,
+      "paired": 0,
+      "eligible": 0
+    }
+  },
+  "profiles": {
+    "track": {
+      "threshold": -0.415799088007034,
+      "development": {
+        "windows": 627,
+        "hits": 2,
+        "misses": 42,
+        "false_alarms": 1,
+        "ri_storms_caught": 2,
+        "development_false_alarm_limit": 7,
+        "minimum_false_alarms_for_one_hit": 0
+      },
+      "applied": {
+        "windows": 46,
+        "hits": 0,
+        "misses": 6,
+        "false_alarms": 0,
+        "ri_storms_caught": 0
+      },
+      "historical": {
+        "windows": 876,
+        "hits": 29,
+        "misses": 21,
+        "false_alarms": 26,
+        "ri_storms_caught": 5
+      },
+      "additional_storms": []
+    },
+    "track_cloud": {
+      "threshold": -0.41621282790423075,
+      "development": {
+        "windows": 627,
+        "hits": 3,
+        "misses": 41,
+        "false_alarms": 2,
+        "ri_storms_caught": 2,
+        "development_false_alarm_limit": 7,
+        "minimum_false_alarms_for_one_hit": 0
+      },
+      "applied": {
+        "windows": 46,
+        "hits": 0,
+        "misses": 6,
+        "false_alarms": 0,
+        "ri_storms_caught": 0
+      },
+      "historical": {
+        "windows": 876,
+        "hits": 29,
+        "misses": 21,
+        "false_alarms": 26,
+        "ri_storms_caught": 5
+      },
+      "additional_storms": []
+    },
+    "track_cloud_change": {
+      "threshold": -0.6371182050739008,
+      "development": {
+        "windows": 627,
+        "hits": 4,
+        "misses": 40,
+        "false_alarms": 7,
+        "ri_storms_caught": 2,
+        "development_false_alarm_limit": 7,
+        "minimum_false_alarms_for_one_hit": 0
+      },
+      "applied": {
+        "windows": 46,
+        "hits": 0,
+        "misses": 6,
+        "false_alarms": 0,
+        "ri_storms_caught": 0
+      },
+      "historical": {
+        "windows": 876,
+        "hits": 29,
+        "misses": 21,
+        "false_alarms": 26,
+        "ri_storms_caught": 5
+      },
+      "additional_storms": []
+    }
+  },
+  "applied_windows": [
+    {
+      "storm": "2020136N10088",
+      "issue_utc": "2020-05-16T00:00:00+00:00",
+      "earlier_image_utc": "2020-05-15T15:00:00+00:00",
+      "latest_image_utc": "2020-05-15T18:00:00+00:00",
+      "ri": 0,
+      "baseline": false,
+      "candidate": false
+    },
+    {
+      "storm": "2020136N10088",
+      "issue_utc": "2020-05-16T03:00:00+00:00",
+      "earlier_image_utc": "2020-05-15T15:00:00+00:00",
+      "latest_image_utc": "2020-05-15T18:00:00+00:00",
+      "ri": 0,
+      "baseline": false,
+      "candidate": false
+    },
+    {
+      "storm": "2020136N10088",
+      "issue_utc": "2020-05-16T06:00:00+00:00",
+      "earlier_image_utc": "2020-05-15T21:00:00+00:00",
+      "latest_image_utc": "2020-05-16T00:00:00+00:00",
+      "ri": 1,
+      "baseline": false,
+      "candidate": false
+    },
+    {
+      "storm": "2020136N10088",
+      "issue_utc": "2020-05-16T09:00:00+00:00",
+      "earlier_image_utc": "2020-05-15T21:00:00+00:00",
+      "latest_image_utc": "2020-05-16T00:00:00+00:00",
+      "ri": 1,
+      "baseline": false,
+      "candidate": false
+    },
+    {
+      "storm": "2020136N10088",
+      "issue_utc": "2020-05-16T12:00:00+00:00",
+      "earlier_image_utc": "2020-05-16T03:00:00+00:00",
+      "latest_image_utc": "2020-05-16T06:00:00+00:00",
+      "ri": 1,
+      "baseline": false,
+      "candidate": false
+    },
+    {
+      "storm": "2020136N10088",
+      "issue_utc": "2020-05-16T15:00:00+00:00",
+      "earlier_image_utc": "2020-05-16T03:00:00+00:00",
+      "latest_image_utc": "2020-05-16T06:00:00+00:00",
+      "ri": 1,
+      "baseline": false,
+      "candidate": false
+    },
+    {
+      "storm": "2020153N13072",
+      "issue_utc": "2020-06-01T12:00:00+00:00",
+      "earlier_image_utc": "2020-06-01T03:00:00+00:00",
+      "latest_image_utc": "2020-06-01T06:00:00+00:00",
+      "ri": 0,
+      "baseline": false,
+      "candidate": false
+    },
+    {
+      "storm": "2020153N13072",
+      "issue_utc": "2020-06-01T18:00:00+00:00",
+      "earlier_image_utc": "2020-06-01T09:00:00+00:00",
+      "latest_image_utc": "2020-06-01T12:00:00+00:00",
+      "ri": 0,
+      "baseline": false,
+      "candidate": false
+    },
+    {
+      "storm": "2020153N13072",
+      "issue_utc": "2020-06-02T00:00:00+00:00",
+      "earlier_image_utc": "2020-06-01T15:00:00+00:00",
+      "latest_image_utc": "2020-06-01T18:00:00+00:00",
+      "ri": 0,
+      "baseline": false,
+      "candidate": false
+    },
+    {
+      "storm": "2020153N13072",
+      "issue_utc": "2020-06-02T03:00:00+00:00",
+      "earlier_image_utc": "2020-06-01T15:00:00+00:00",
+      "latest_image_utc": "2020-06-01T18:00:00+00:00",
+      "ri": 0,
+      "baseline": false,
+      "candidate": false
+    },
+    {
+      "storm": "2020153N13072",
+      "issue_utc": "2020-06-02T06:00:00+00:00",
+      "earlier_image_utc": "2020-06-01T21:00:00+00:00",
+      "latest_image_utc": "2020-06-02T00:00:00+00:00",
+      "ri": 0,
+      "baseline": false,
+      "candidate": false
+    },
+    {
+      "storm": "2020153N13072",
+      "issue_utc": "2020-06-02T09:00:00+00:00",
+      "earlier_image_utc": "2020-06-01T21:00:00+00:00",
+      "latest_image_utc": "2020-06-02T00:00:00+00:00",
+      "ri": 0,
+      "baseline": false,
+      "candidate": false
+    },
+    {
+      "storm": "2020153N13072",
+      "issue_utc": "2020-06-02T12:00:00+00:00",
+      "earlier_image_utc": "2020-06-02T03:00:00+00:00",
+      "latest_image_utc": "2020-06-02T06:00:00+00:00",
+      "ri": 0,
+      "baseline": false,
+      "candidate": false
+    },
+    {
+      "storm": "2020153N13072",
+      "issue_utc": "2020-06-02T15:00:00+00:00",
+      "earlier_image_utc": "2020-06-02T03:00:00+00:00",
+      "latest_image_utc": "2020-06-02T06:00:00+00:00",
+      "ri": 0,
+      "baseline": false,
+      "candidate": false
+    },
+    {
+      "storm": "2020153N13072",
+      "issue_utc": "2020-06-02T18:00:00+00:00",
+      "earlier_image_utc": "2020-06-02T09:00:00+00:00",
+      "latest_image_utc": "2020-06-02T12:00:00+00:00",
+      "ri": 0,
+      "baseline": false,
+      "candidate": false
+    },
+    {
+      "storm": "2020153N13072",
+      "issue_utc": "2020-06-03T00:00:00+00:00",
+      "earlier_image_utc": "2020-06-02T15:00:00+00:00",
+      "latest_image_utc": "2020-06-02T18:00:00+00:00",
+      "ri": 0,
+      "baseline": false,
+      "candidate": false
+    },
+    {
+      "storm": "2020153N13072",
+      "issue_utc": "2020-06-03T03:00:00+00:00",
+      "earlier_image_utc": "2020-06-02T15:00:00+00:00",
+      "latest_image_utc": "2020-06-02T18:00:00+00:00",
+      "ri": 0,
+      "baseline": false,
+      "candidate": false
+    },
+    {
+      "storm": "2020326N11063",
+      "issue_utc": "2020-11-21T18:00:00+00:00",
+      "earlier_image_utc": "2020-11-21T09:00:00+00:00",
+      "latest_image_utc": "2020-11-21T12:00:00+00:00",
+      "ri": 1,
+      "baseline": false,
+      "candidate": false
+    },
+    {
+      "storm": "2020327N08086",
+      "issue_utc": "2020-11-23T00:00:00+00:00",
+      "earlier_image_utc": "2020-11-22T15:00:00+00:00",
+      "latest_image_utc": "2020-11-22T18:00:00+00:00",
+      "ri": 0,
+      "baseline": false,
+      "candidate": false
+    },
+    {
+      "storm": "2020327N08086",
+      "issue_utc": "2020-11-23T03:00:00+00:00",
+      "earlier_image_utc": "2020-11-22T15:00:00+00:00",
+      "latest_image_utc": "2020-11-22T18:00:00+00:00",
+      "ri": 0,
+      "baseline": false,
+      "candidate": false
+    },
+    {
+      "storm": "2020327N08086",
+      "issue_utc": "2020-11-23T06:00:00+00:00",
+      "earlier_image_utc": "2020-11-22T21:00:00+00:00",
+      "latest_image_utc": "2020-11-23T00:00:00+00:00",
+      "ri": 0,
+      "baseline": false,
+      "candidate": false
+    },
+    {
+      "storm": "2020327N08086",
+      "issue_utc": "2020-11-23T12:00:00+00:00",
+      "earlier_image_utc": "2020-11-23T03:00:00+00:00",
+      "latest_image_utc": "2020-11-23T06:00:00+00:00",
+      "ri": 0,
+      "baseline": false,
+      "candidate": false
+    },
+    {
+      "storm": "2020335N06090",
+      "issue_utc": "2020-11-30T12:00:00+00:00",
+      "earlier_image_utc": "2020-11-30T03:00:00+00:00",
+      "latest_image_utc": "2020-11-30T06:00:00+00:00",
+      "ri": 0,
+      "baseline": false,
+      "candidate": false
+    },
+    {
+      "storm": "2020335N06090",
+      "issue_utc": "2020-11-30T18:00:00+00:00",
+      "earlier_image_utc": "2020-11-30T09:00:00+00:00",
+      "latest_image_utc": "2020-11-30T12:00:00+00:00",
+      "ri": 0,
+      "baseline": false,
+      "candidate": false
+    },
+    {
+      "storm": "2020335N06090",
+      "issue_utc": "2020-12-01T00:00:00+00:00",
+      "earlier_image_utc": "2020-11-30T15:00:00+00:00",
+      "latest_image_utc": "2020-11-30T18:00:00+00:00",
+      "ri": 0,
+      "baseline": false,
+      "candidate": false
+    },
+    {
+      "storm": "2020335N06090",
+      "issue_utc": "2020-12-01T03:00:00+00:00",
+      "earlier_image_utc": "2020-11-30T15:00:00+00:00",
+      "latest_image_utc": "2020-11-30T18:00:00+00:00",
+      "ri": 0,
+      "baseline": false,
+      "candidate": false
+    },
+    {
+      "storm": "2020335N06090",
+      "issue_utc": "2020-12-01T06:00:00+00:00",
+      "earlier_image_utc": "2020-11-30T21:00:00+00:00",
+      "latest_image_utc": "2020-12-01T00:00:00+00:00",
+      "ri": 0,
+      "baseline": false,
+      "candidate": false
+    },
+    {
+      "storm": "2020335N06090",
+      "issue_utc": "2020-12-01T12:00:00+00:00",
+      "earlier_image_utc": "2020-12-01T03:00:00+00:00",
+      "latest_image_utc": "2020-12-01T06:00:00+00:00",
+      "ri": 0,
+      "baseline": false,
+      "candidate": false
+    },
+    {
+      "storm": "2020335N06090",
+      "issue_utc": "2020-12-01T15:00:00+00:00",
+      "earlier_image_utc": "2020-12-01T03:00:00+00:00",
+      "latest_image_utc": "2020-12-01T06:00:00+00:00",
+      "ri": 0,
+      "baseline": false,
+      "candidate": false
+    },
+    {
+      "storm": "2020335N06090",
+      "issue_utc": "2020-12-01T18:00:00+00:00",
+      "earlier_image_utc": "2020-12-01T09:00:00+00:00",
+      "latest_image_utc": "2020-12-01T12:00:00+00:00",
+      "ri": 0,
+      "baseline": false,
+      "candidate": false
+    },
+    {
+      "storm": "2020335N06090",
+      "issue_utc": "2020-12-01T21:00:00+00:00",
+      "earlier_image_utc": "2020-12-01T09:00:00+00:00",
+      "latest_image_utc": "2020-12-01T12:00:00+00:00",
+      "ri": 0,
+      "baseline": false,
+      "candidate": false
+    },
+    {
+      "storm": "2021133N10071",
+      "issue_utc": "2021-05-14T03:00:00+00:00",
+      "earlier_image_utc": "2021-05-13T15:15:00+00:00",
+      "latest_image_utc": "2021-05-13T18:15:00+00:00",
+      "ri": 0,
+      "baseline": false,
+      "candidate": false
+    },
+    {
+      "storm": "2021133N10071",
+      "issue_utc": "2021-05-14T06:00:00+00:00",
+      "earlier_image_utc": "2021-05-13T15:15:00+00:00",
+      "latest_image_utc": "2021-05-13T18:15:00+00:00",
+      "ri": 0,
+      "baseline": false,
+      "candidate": false
+    },
+    {
+      "storm": "2021133N10071",
+      "issue_utc": "2021-05-14T09:00:00+00:00",
+      "earlier_image_utc": "2021-05-13T21:15:00+00:00",
+      "latest_image_utc": "2021-05-14T00:15:00+00:00",
+      "ri": 0,
+      "baseline": false,
+      "candidate": false
+    },
+    {
+      "storm": "2021133N10071",
+      "issue_utc": "2021-05-14T12:00:00+00:00",
+      "earlier_image_utc": "2021-05-13T21:15:00+00:00",
+      "latest_image_utc": "2021-05-14T00:15:00+00:00",
+      "ri": 0,
+      "baseline": false,
+      "candidate": false
+    },
+    {
+      "storm": "2021143N15090",
+      "issue_utc": "2021-05-23T12:00:00+00:00",
+      "earlier_image_utc": "2021-05-23T03:00:00+00:00",
+      "latest_image_utc": "2021-05-23T06:00:00+00:00",
+      "ri": 0,
+      "baseline": false,
+      "candidate": false
+    },
+    {
+      "storm": "2021143N15090",
+      "issue_utc": "2021-05-23T18:00:00+00:00",
+      "earlier_image_utc": "2021-05-23T09:00:00+00:00",
+      "latest_image_utc": "2021-05-23T12:00:00+00:00",
+      "ri": 0,
+      "baseline": false,
+      "candidate": false
+    },
+    {
+      "storm": "2021143N15090",
+      "issue_utc": "2021-05-24T00:00:00+00:00",
+      "earlier_image_utc": "2021-05-23T15:00:00+00:00",
+      "latest_image_utc": "2021-05-23T18:00:00+00:00",
+      "ri": 0,
+      "baseline": true,
+      "candidate": false
+    },
+    {
+      "storm": "2021143N15090",
+      "issue_utc": "2021-05-24T03:00:00+00:00",
+      "earlier_image_utc": "2021-05-23T15:00:00+00:00",
+      "latest_image_utc": "2021-05-23T18:00:00+00:00",
+      "ri": 0,
+      "baseline": false,
+      "candidate": false
+    },
+    {
+      "storm": "2021143N15090",
+      "issue_utc": "2021-05-24T06:00:00+00:00",
+      "earlier_image_utc": "2021-05-23T21:00:00+00:00",
+      "latest_image_utc": "2021-05-24T00:00:00+00:00",
+      "ri": 0,
+      "baseline": false,
+      "candidate": false
+    },
+    {
+      "storm": "2021143N15090",
+      "issue_utc": "2021-05-24T09:00:00+00:00",
+      "earlier_image_utc": "2021-05-23T21:00:00+00:00",
+      "latest_image_utc": "2021-05-24T00:00:00+00:00",
+      "ri": 0,
+      "baseline": false,
+      "candidate": false
+    },
+    {
+      "storm": "2021267N18094",
+      "issue_utc": "2021-09-24T12:00:00+00:00",
+      "earlier_image_utc": "2021-09-24T03:00:00+00:00",
+      "latest_image_utc": "2021-09-24T06:00:00+00:00",
+      "ri": 0,
+      "baseline": false,
+      "candidate": false
+    },
+    {
+      "storm": "2021267N18094",
+      "issue_utc": "2021-09-30T00:00:00+00:00",
+      "earlier_image_utc": "2021-09-29T15:00:00+00:00",
+      "latest_image_utc": "2021-09-29T18:00:00+00:00",
+      "ri": 0,
+      "baseline": false,
+      "candidate": false
+    },
+    {
+      "storm": "2021267N18094",
+      "issue_utc": "2021-09-30T03:00:00+00:00",
+      "earlier_image_utc": "2021-09-29T15:00:00+00:00",
+      "latest_image_utc": "2021-09-29T18:00:00+00:00",
+      "ri": 0,
+      "baseline": false,
+      "candidate": false
+    },
+    {
+      "storm": "2021267N18094",
+      "issue_utc": "2021-09-30T06:00:00+00:00",
+      "earlier_image_utc": "2021-09-29T15:00:00+00:00",
+      "latest_image_utc": "2021-09-29T18:00:00+00:00",
+      "ri": 0,
+      "baseline": false,
+      "candidate": false
+    },
+    {
+      "storm": "2021267N18094",
+      "issue_utc": "2021-09-30T12:00:00+00:00",
+      "earlier_image_utc": "2021-09-29T21:00:00+00:00",
+      "latest_image_utc": "2021-09-30T00:15:00+00:00",
+      "ri": 1,
+      "baseline": false,
+      "candidate": false
+    }
+  ]
+}
