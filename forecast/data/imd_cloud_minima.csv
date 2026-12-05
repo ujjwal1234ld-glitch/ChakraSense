@@ -1,0 +1,11 @@
+storm_id,name,analysis_utc,issued_utc,min_c_low,min_c_high,source
+2023293N12089,Hamoon,2023-10-22T15:00Z,2023-10-22T17:00Z,-93,-93,https://rsmcnewdelhi.imd.gov.in/uploads/archive/2/2_903a11_14.%20TROPICALCYCLONE%20ADVISORY%20based%20on%201500%20UTC%20of%2022.10.2023.pdf
+2023293N12089,Hamoon,2023-10-22T18:00Z,2023-10-22T21:00Z,-93,-93,https://mausam.imd.gov.in/backend/assets/cyclone_pdf/15__TROPICALCYCLONE_ADVISORY_based_on_1800_UTC_of_22_10_2023.pdf
+2023293N12089,Hamoon,2023-10-23T00:00Z,2023-10-23T03:00Z,-93,-93,https://rsmcnewdelhi.imd.gov.in/uploads/archive/2/2_efe761_17.%20TROPICALCYCLONE%20ADVISORY%20based%20on%200000%20UTC%20of%2023.10.2023_AS.pdf
+2023293N12089,Hamoon,2023-10-23T09:00Z,2023-10-23T11:00Z,-92,-92,https://rsmcnewdelhi.imd.gov.in/uploads/archive/2/2_dd404a_20.%20TROPICALCYCLONE%20ADVISORY%20based%20on%200900%20UTC%20of%2023.10.2023.pdf
+2023292N11063,Tej,2023-10-22T15:00Z,2023-10-22T17:00Z,-90,-90,https://rsmcnewdelhi.imd.gov.in/uploads/archive/2/2_903a11_14.%20TROPICALCYCLONE%20ADVISORY%20based%20on%201500%20UTC%20of%2022.10.2023.pdf
+2023292N11063,Tej,2023-10-22T18:00Z,2023-10-22T21:00Z,-90,-90,https://mausam.imd.gov.in/backend/assets/cyclone_pdf/15__TROPICALCYCLONE_ADVISORY_based_on_1800_UTC_of_22_10_2023.pdf
+2023292N11063,Tej,2023-10-23T00:00Z,2023-10-23T03:00Z,-85,-85,https://rsmcnewdelhi.imd.gov.in/uploads/archive/2/2_efe761_17.%20TROPICALCYCLONE%20ADVISORY%20based%20on%200000%20UTC%20of%2023.10.2023_AS.pdf
+2023292N11063,Tej,2023-10-23T09:00Z,2023-10-23T11:00Z,-72,-72,https://rsmcnewdelhi.imd.gov.in/uploads/archive/2/2_dd404a_20.%20TROPICALCYCLONE%20ADVISORY%20based%20on%200900%20UTC%20of%2023.10.2023.pdf
+Murasu,Murasu,2026-11-02T03:00Z,2026-11-02T07:30Z,-90,-70,https://mausam.imd.gov.in/backend/assets/cyclone_pdf/TROPICAL_CYCLONE_ADVISORY_NO__7_based_on_0300_UTC_of_02_11_2026.pdf
+Murasu,Murasu,2026-11-02T12:00Z,2026-11-02T15:00Z,-90,-70,https://mausam.imd.gov.in/backend/assets/cyclone_pdf/TROPICAL_CYCLONE_ADVISORY_NO__10_based_on_1200_UTC_of_02_11_2026.pdf
