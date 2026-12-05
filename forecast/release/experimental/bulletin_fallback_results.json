@@ -1,0 +1,123 @@
+{
+  "selected": "current",
+  "development": {
+    "current": {
+      "windows": 818,
+      "hits": 0,
+      "misses": 53,
+      "false_alarms": 0,
+      "ri_storms_caught": 0,
+      "development_false_alarm_limit": 9,
+      "minimum_false_alarms_for_one_hit": 40
+    },
+    "with_history": {
+      "windows": 818,
+      "hits": 0,
+      "misses": 53,
+      "false_alarms": 0,
+      "ri_storms_caught": 0,
+      "development_false_alarm_limit": 9,
+      "minimum_false_alarms_for_one_hit": 10
+    }
+  },
+  "training_windows": 2997,
+  "bulletin_coverage": {
+    "current_wind": 36,
+    "lat": 36,
+    "lon": 36,
+    "land_km": 36,
+    "season_sin": 36,
+    "season_cos": 36,
+    "change_6": 29,
+    "change_12": 28,
+    "change_24": 22,
+    "land_change_6": 29,
+    "recent_peak_loss": 36
+  },
+  "historical": {
+    "budget": {
+      "baseline": {
+        "windows": 876,
+        "hits": 29,
+        "misses": 21,
+        "false_alarms": 27,
+        "ri_storms_caught": 5
+      },
+      "candidate": {
+        "windows": 876,
+        "hits": 29,
+        "misses": 21,
+        "false_alarms": 21,
+        "ri_storms_caught": 5
+      },
+      "frozen_wind_mae": 6.412616036449772
+    },
+    "allocated": {
+      "baseline": {
+        "windows": 876,
+        "hits": 22,
+        "misses": 28,
+        "false_alarms": 15,
+        "ri_storms_caught": 5
+      },
+      "candidate": {
+        "windows": 876,
+        "hits": 18,
+        "misses": 32,
+        "false_alarms": 14,
+        "ri_storms_caught": 4
+      },
+      "frozen_wind_mae": 6.412616036449772
+    },
+    "missing_guidance_candidate": {
+      "windows": 497,
+      "hits": 0,
+      "misses": 19,
+      "false_alarms": 0,
+      "ri_storms_caught": 0
+    }
+  },
+  "bulletins": {
+    "budget": {
+      "baseline": {
+        "windows": 36,
+        "hits": 1,
+        "misses": 2,
+        "false_alarms": 1,
+        "ri_storms_caught": 1
+      },
+      "candidate": {
+        "windows": 36,
+        "hits": 0,
+        "misses": 3,
+        "false_alarms": 1,
+        "ri_storms_caught": 0
+      },
+      "frozen_wind_mae": 9.862599042322413
+    },
+    "allocated": {
+      "baseline": {
+        "windows": 36,
+        "hits": 0,
+        "misses": 3,
+        "false_alarms": 1,
+        "ri_storms_caught": 0
+      },
+      "candidate": {
+        "windows": 36,
+        "hits": 0,
+        "misses": 3,
+        "false_alarms": 1,
+        "ri_storms_caught": 0
+      },
+      "frozen_wind_mae": 9.862599042322413
+    },
+    "missing_guidance_candidate": {
+      "windows": 24,
+      "hits": 0,
+      "misses": 3,
+      "false_alarms": 0,
+      "ri_storms_caught": 0
+    }
+  }
+}
